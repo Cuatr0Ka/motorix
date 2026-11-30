@@ -12,6 +12,7 @@ import '../utils/formatters.dart';
 import '../utils/link_opener.dart';
 import '../utils/status_labels.dart';
 import '../utils/tokens.dart';
+import '../widgets/dashboard_charts.dart' show niceAxisInterval, shortMoney;
 import '../widgets/page_header.dart';
 import '../widgets/period_selector.dart';
 import '../widgets/state_views.dart';
@@ -412,28 +413,34 @@ class _DayBars extends StatelessWidget {
     final theme = Theme.of(context);
     final values = [for (final row in rows) double.tryParse(row.total) ?? 0];
     final max = values.fold<double>(0, (a, b) => a > b ? a : b);
-    final top = max <= 0 ? 1.0 : max * 1.15;
+    final interval = niceAxisInterval(max <= 0 ? 1.0 : max);
+    final top = max <= 0 ? interval : (max / interval).ceil() * interval;
     final labelEvery = (rows.length / 10).ceil().clamp(1, 1000);
     return BarChart(
       BarChartData(
         maxY: top,
         alignment: BarChartAlignment.spaceAround,
         borderData: FlBorderData(show: false),
-        gridData: const FlGridData(drawVerticalLine: false),
+        gridData: FlGridData(
+          drawVerticalLine: false,
+          horizontalInterval: interval,
+          getDrawingHorizontalLine: (_) => const FlLine(color: AppColors.outline, strokeWidth: 1),
+        ),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(),
           rightTitles: const AxisTitles(),
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 56,
-              getTitlesWidget: (value, meta) => SideTitleWidget(meta: meta, child: Text(formatMoney(value.toStringAsFixed(0)).replaceAll('.00', ''), style: theme.textTheme.bodySmall)),
+              reservedSize: 64,
+              interval: interval,
+              getTitlesWidget: (value, meta) => SideTitleWidget(meta: meta, child: Text(shortMoney(value), style: theme.textTheme.bodySmall)),
             ),
           ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 28,
+              reservedSize: 32,
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
                 if (index < 0 || index >= rows.length || index % labelEvery != 0) return const SizedBox.shrink();

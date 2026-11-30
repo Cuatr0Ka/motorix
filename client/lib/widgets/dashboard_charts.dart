@@ -8,8 +8,24 @@ import '../utils/tokens.dart';
 
 const _monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
+/// Intervalo "redondo" del eje (1, 2, 2.5 o 5 por potencia de 10) para unas 4 o 5 divisiones.
+double niceAxisInterval(double max) {
+  final rough = max / 4;
+  var magnitude = 1.0;
+  while (magnitude * 10 <= rough) {
+    magnitude *= 10;
+  }
+  while (magnitude > rough) {
+    magnitude /= 10;
+  }
+  for (final step in [1.0, 2.0, 2.5, 5.0, 10.0]) {
+    if (step * magnitude >= rough) return step * magnitude;
+  }
+  return 10 * magnitude;
+}
+
 /// Importe corto para los ejes: 950, 1.2k, 3.5k.
-String _shortMoney(double value) {
+String shortMoney(double value) {
   if (value >= 1000) {
     final k = value / 1000;
     return '\$${k.toStringAsFixed(k >= 10 || k == k.roundToDouble() ? 0 : 1)}k';
@@ -186,7 +202,7 @@ class IncomeByMonthBars extends StatelessWidget {
     final max = data.fold<double>(0, (m, e) => e.total > m ? e.total : m);
     if (max == 0) return const ChartEmpty('Sin cobros en los últimos 6 meses.');
 
-    final interval = _niceInterval(max);
+    final interval = niceAxisInterval(max);
     final top = (max / interval).ceil() * interval;
     final last = data.length - 1;
 
@@ -210,7 +226,7 @@ class IncomeByMonthBars extends StatelessWidget {
               interval: interval,
               getTitlesWidget: (value, meta) => SideTitleWidget(
                 meta: meta,
-                child: Text(_shortMoney(value), style: theme.textTheme.bodySmall),
+                child: Text(shortMoney(value), style: theme.textTheme.bodySmall),
               ),
             ),
           ),
@@ -263,22 +279,6 @@ class IncomeByMonthBars extends StatelessWidget {
       duration: AppDurations.appear * 2,
       curve: AppCurves.enter,
     );
-  }
-
-  /// Intervalo "redondo" del eje (1, 2, 2.5 o 5 por potencia de 10) para unas 4 o 5 divisiones.
-  static double _niceInterval(double max) {
-    final rough = max / 4;
-    var magnitude = 1.0;
-    while (magnitude * 10 <= rough) {
-      magnitude *= 10;
-    }
-    while (magnitude > rough) {
-      magnitude /= 10;
-    }
-    for (final step in [1.0, 2.0, 2.5, 5.0, 10.0]) {
-      if (step * magnitude >= rough) return step * magnitude;
-    }
-    return 10 * magnitude;
   }
 }
 
