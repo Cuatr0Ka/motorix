@@ -175,13 +175,13 @@ class _Body extends StatelessWidget {
       child: AppDataTable(
         minWidth: 960,
         columns: const [
-          DataColumn2(label: Text('Folio'), fixedWidth: 110),
-          DataColumn2(label: Text('Fecha'), fixedWidth: 110),
+          DataColumn2(label: Text('Folio'), size: ColumnSize.S),
+          DataColumn2(label: Text('Fecha'), size: ColumnSize.S),
           DataColumn2(label: Text('Cliente'), size: ColumnSize.L),
           DataColumn2(label: Text('Vehículo'), size: ColumnSize.M),
           DataColumn2(label: Text('Mecánico'), size: ColumnSize.M),
-          DataColumn2(label: Text('Estado'), fixedWidth: 210),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 110),
+          DataColumn2(label: Text('Estado'), size: ColumnSize.M),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 120),
         ],
         rows: [
           for (final order in result.items)

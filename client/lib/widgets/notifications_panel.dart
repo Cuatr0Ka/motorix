@@ -102,11 +102,11 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     // Primera carga: indicador. Después se conserva el contenido anterior mientras se actualiza.
     if (!provider.loaded && provider.loading) {
-      return const SizedBox(height: 160, child: LoadingView(label: 'Consultando avisos…'));
+      return const SizedBox(height: 200, child: LoadingView(label: 'Consultando avisos…'));
     }
     if (!provider.loaded && provider.error != null) {
       return SizedBox(
-        height: 200,
+        height: 260,
         child: ErrorView(message: 'No se pudieron consultar los avisos.', onRetry: provider.refresh),
       );
     }

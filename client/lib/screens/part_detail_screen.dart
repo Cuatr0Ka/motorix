@@ -273,11 +273,11 @@ class _Movements extends StatelessWidget {
       child: AppDataTable(
         minWidth: 760,
         columns: const [
-          DataColumn2(label: Text('Fecha'), fixedWidth: 150),
-          DataColumn2(label: Text('Tipo'), fixedWidth: 90),
-          DataColumn2(label: Text('Cantidad'), fixedWidth: 100, numeric: true),
+          DataColumn2(label: Text('Fecha'), size: ColumnSize.M),
+          DataColumn2(label: Text('Tipo'), size: ColumnSize.S),
+          DataColumn2(label: Text('Cantidad'), size: ColumnSize.S),
           DataColumn2(label: Text('Motivo'), size: ColumnSize.L),
-          DataColumn2(label: Text('Orden'), fixedWidth: 110),
+          DataColumn2(label: Text('Orden'), size: ColumnSize.S),
           DataColumn2(label: Text('Persona'), size: ColumnSize.M),
         ],
         rows: [

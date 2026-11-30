@@ -186,8 +186,8 @@ class _Body extends StatelessWidget {
           DataColumn2(label: Text('Nombre'), size: ColumnSize.L),
           DataColumn2(label: Text('Correo'), size: ColumnSize.L),
           DataColumn2(label: Text('Rol'), size: ColumnSize.M),
-          DataColumn2(label: Text('Estado'), fixedWidth: 110),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 80),
+          DataColumn2(label: Text('Estado'), size: ColumnSize.S),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 110),
         ],
         rows: [
           for (final user in result.items)

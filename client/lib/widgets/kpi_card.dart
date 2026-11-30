@@ -42,7 +42,7 @@ class KpiCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -56,7 +56,7 @@ class KpiCard extends StatelessWidget {
                         color: accent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(AppRadius.control),
                       ),
-                      child: Icon(icon, size: 20, color: accent),
+                      child: Icon(icon, size: 26, color: accent),
                     ),
                   ],
                 ),
@@ -65,7 +65,7 @@ class KpiCard extends StatelessWidget {
                   '$value',
                   key: ValueKey('valor-$label'),
                   style: theme.textTheme.headlineMedium?.copyWith(
-                    fontSize: 36,
+                    fontSize: 44,
                     color: value == 0 ? AppColors.textSecondary : (alert ? tone.color : AppColors.textPrimary),
                   ),
                 ),

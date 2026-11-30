@@ -185,13 +185,13 @@ class _Body extends StatelessWidget {
         columns: const [
           DataColumn2(label: Text('Código'), size: ColumnSize.S),
           DataColumn2(label: Text('Nombre'), size: ColumnSize.L),
-          DataColumn2(label: Text('Categoría'), size: ColumnSize.S),
-          DataColumn2(label: Text('Marca'), size: ColumnSize.S),
-          DataColumn2(label: Text('Precio de venta'), fixedWidth: 170),
-          DataColumn2(label: Text('Unidad'), fixedWidth: 100),
-          DataColumn2(label: Text('Stock'), fixedWidth: 90, numeric: true),
-          DataColumn2(label: Text('Mínimo'), fixedWidth: 90, numeric: true),
-          DataColumn2(label: Text('Estado'), fixedWidth: 130),
+          DataColumn2(label: Text('Categoría'), size: ColumnSize.M),
+          DataColumn2(label: Text('Marca'), size: ColumnSize.M),
+          DataColumn2(label: Text('Precio de venta'), size: ColumnSize.M),
+          DataColumn2(label: Text('Unidad'), size: ColumnSize.S),
+          DataColumn2(label: Text('Stock'), size: ColumnSize.S),
+          DataColumn2(label: Text('Mínimo'), size: ColumnSize.S),
+          DataColumn2(label: Text('Estado'), size: ColumnSize.M),
         ],
         rows: [
           for (final part in result.items)

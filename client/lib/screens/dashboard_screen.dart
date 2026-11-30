@@ -128,19 +128,19 @@ class _Content extends StatelessWidget {
         final donut = _Panel(
           title: 'Órdenes por estado',
           subtitle: 'Todas las órdenes del taller',
-          height: 280,
+          height: 340,
           child: OrdersByStatusDonut(data: dashboard.ordersByStatus),
         );
         final monthly = _Panel(
           title: 'Ingresos por mes',
           subtitle: 'Pagos cobrados, últimos 6 meses',
-          height: 280,
+          height: 340,
           child: IncomeByMonthBars(data: dashboard.incomeByMonth),
         );
         final byMethod = _Panel(
           title: 'Ingresos por método de pago',
           subtitle: 'Últimos 6 meses',
-          height: 280,
+          height: 340,
           child: IncomeByMethodBars(data: dashboard.incomeByMethod),
         );
 

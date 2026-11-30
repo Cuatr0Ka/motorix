@@ -28,10 +28,10 @@ class AppDataTable extends StatelessWidget {
         columns: columns,
         rows: rows,
         minWidth: minWidth,
-        columnSpacing: AppSpacing.xl,
+        columnSpacing: AppSpacing.lg,
         horizontalMargin: AppSpacing.lg,
-        headingRowHeight: 48,
-        dataRowHeight: 56,
+        headingRowHeight: 56,
+        dataRowHeight: 64,
         showCheckboxColumn: false,
       ),
     );
@@ -67,7 +67,7 @@ class RowActionButton extends StatelessWidget {
       tooltip: tooltip,
       visualDensity: VisualDensity.compact,
       onPressed: onPressed,
-      icon: Icon(icon, size: 20, color: color),
+      icon: Icon(icon, size: 24, color: color),
     );
   }
 }
@@ -115,7 +115,7 @@ class _DebouncedSearchFieldState extends State<DebouncedSearchField> {
       onChanged: _changed,
       decoration: InputDecoration(
         hintText: widget.hint,
-        prefixIcon: const Icon(Icons.search, size: 20),
+        prefixIcon: const Icon(Icons.search, size: 24),
         suffixIcon: _controller.text.isEmpty
             ? null
             : IconButton(

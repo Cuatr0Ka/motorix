@@ -50,43 +50,61 @@ class HomeScreen extends StatelessWidget {
     final navigation = context.read<NavigationProvider>();
     final actions = _quickActionsFor(user.role);
 
-    return Align(
-      alignment: Alignment.topLeft,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('${greetingFor(moment)}, ${user.name}', key: const ValueKey('saludo'), style: theme.textTheme.headlineMedium),
-              const SizedBox(height: AppSpacing.xs),
-              Text('${user.role.label} · ${formatLongDate(moment)}', style: theme.textTheme.bodySmall),
-              if (user.role == UserRole.admin) ...[
-                const SizedBox(height: AppSpacing.xl),
-                _FeaturedDashboardLink(onTap: () => navigation.goTo(AppSection.dashboard)),
-                const _StockAlertNotice(),
-              ],
-              const SizedBox(height: AppSpacing.xl),
-              Text('Accesos rápidos', style: theme.textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: AppSpacing.md,
-                runSpacing: AppSpacing.md,
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${greetingFor(moment)}, ${user.name}', key: const ValueKey('saludo'), style: theme.textTheme.headlineMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Text('${user.role.label} · ${formatLongDate(moment)}', style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary)),
+          if (user.role == UserRole.admin) ...[
+            const SizedBox(height: AppSpacing.xl),
+            _FeaturedDashboardLink(onTap: () => navigation.goTo(AppSection.dashboard)),
+            const _StockAlertNotice(),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+          Text('Accesos rápidos', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.md),
+          // Las tarjetas se reparten todo el ancho: una sola fila en pantallas anchas y dos por fila en las estrechas.
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // Tantas tarjetas por fila como quepan con un ancho mínimo cómodo; todas se estiran al ancho completo.
+              const minTileWidth = 240.0;
+              final perRow = ((constraints.maxWidth + AppSpacing.lg) / (minTileWidth + AppSpacing.lg))
+                  .floor()
+                  .clamp(1, actions.length);
+              final tiles = [
+                for (final section in actions)
+                  _QuickTile(
+                    key: ValueKey('atajo-${section.name}'),
+                    icon: iconForSection(section),
+                    title: section.title,
+                    description: _descriptions[section] ?? '',
+                    onTap: () => navigation.goTo(section),
+                  ),
+              ];
+              return Column(
                 children: [
-                  for (final section in actions)
-                    _QuickTile(
-                      key: ValueKey('atajo-${section.name}'),
-                      icon: iconForSection(section),
-                      title: section.title,
-                      description: _descriptions[section] ?? '',
-                      onTap: () => navigation.goTo(section),
+                  for (var start = 0; start < tiles.length; start += perRow) ...[
+                    if (start > 0) const SizedBox(height: AppSpacing.lg),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < perRow; i++) ...[
+                            if (i > 0) const SizedBox(width: AppSpacing.lg),
+                            Expanded(child: start + i < tiles.length ? tiles[start + i] : const SizedBox.shrink()),
+                          ],
+                        ],
+                      ),
                     ),
+                  ],
                 ],
-              ),
-            ],
+              );
+            },
           ),
-        ),
+        ],
       ),
     );
   }
@@ -112,13 +130,13 @@ class _FeaturedDashboardLink extends StatelessWidget {
         key: const ValueKey('acceso-panel-control'),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.xl),
           child: Row(
             children: [
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(AppRadius.control)),
-                child: const Icon(Icons.dashboard_outlined, color: Colors.white, size: 26),
+                child: const Icon(Icons.dashboard_outlined, color: Colors.white, size: 32),
               ),
               const SizedBox(width: AppSpacing.lg),
               Expanded(
@@ -126,7 +144,7 @@ class _FeaturedDashboardLink extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Panel de control', style: theme.textTheme.titleMedium),
-                    Text('Indicadores, gráficas y actividad reciente del taller', style: theme.textTheme.bodySmall),
+                    Text('Indicadores, gráficas y actividad reciente del taller', style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -151,8 +169,8 @@ class _QuickTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SizedBox(
-      width: 236,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 170),
       child: Material(
         color: AppColors.surface,
         shape: RoundedRectangleBorder(
@@ -163,15 +181,15 @@ class _QuickTile extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, color: AppColors.primary),
-                const SizedBox(height: AppSpacing.md),
-                Text(title, style: theme.textTheme.bodyLarge),
+                Icon(icon, color: AppColors.primary, size: 36),
+                const SizedBox(height: AppSpacing.lg),
+                Text(title, style: theme.textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.xs),
-                Text(description, style: theme.textTheme.bodySmall),
+                Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary)),
               ],
             ),
           ),
@@ -205,7 +223,7 @@ class _StockAlertNotice extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.warning_amber_outlined, color: color, size: 20),
+              Icon(Icons.warning_amber_outlined, color: color, size: 26),
               const SizedBox(width: AppSpacing.md),
               Expanded(child: Text(stockAlertsSummary(alerts.count, alerts.outOfStock))),
               const Icon(Icons.chevron_right, color: AppColors.textSecondary),

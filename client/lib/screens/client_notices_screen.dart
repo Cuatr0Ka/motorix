@@ -114,11 +114,11 @@ class _Body extends StatelessWidget {
               minWidth: 980,
               columns: const [
                 DataColumn2(label: Text('Cliente'), size: ColumnSize.M),
-                DataColumn2(label: Text('Teléfono'), fixedWidth: 140),
+                DataColumn2(label: Text('Teléfono'), size: ColumnSize.M),
                 DataColumn2(label: Text('Vehículo'), size: ColumnSize.M),
-                DataColumn2(label: Text('Motivo'), fixedWidth: 190),
-                DataColumn2(label: Text('Fecha'), fixedWidth: 110),
-                DataColumn2(label: Text('Acción'), fixedWidth: 130),
+                DataColumn2(label: Text('Motivo'), size: ColumnSize.L),
+                DataColumn2(label: Text('Fecha'), size: ColumnSize.M),
+                DataColumn2(label: Text('Acción'), fixedWidth: 140),
               ],
               rows: [
                 for (final notice in provider.items)

@@ -182,6 +182,8 @@ class _Content extends StatelessWidget {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
+                columnSpacing: AppSpacing.xl,
+                horizontalMargin: AppSpacing.lg,
                 columns: const [
                   DataColumn(label: Text('Placa')),
                   DataColumn(label: Text('Marca')),

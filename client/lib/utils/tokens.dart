@@ -48,10 +48,10 @@ class AppRadius {
 class AppFontSize {
   AppFontSize._();
 
-  static const double caption = 13;
-  static const double body = 15;
-  static const double section = 18;
-  static const double title = 28;
+  static const double caption = 15;
+  static const double body = 17;
+  static const double section = 21;
+  static const double title = 32;
 }
 
 /// Duraciones de las transiciones (siempre suaves, sin rebotes).
@@ -75,7 +75,7 @@ class AppCurves {
 class AppLayout {
   AppLayout._();
 
-  static const double sidebarExpanded = 260;
+  static const double sidebarExpanded = 280;
   static const double sidebarCollapsed = 72;
   static const double collapseBreakpoint = 1000;
 }

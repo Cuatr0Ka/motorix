@@ -150,8 +150,8 @@ class _Body extends StatelessWidget {
           DataColumn2(label: Text('Nombre'), size: ColumnSize.L),
           DataColumn2(label: Text('Teléfono'), size: ColumnSize.M),
           DataColumn2(label: Text('Correo'), size: ColumnSize.L),
-          DataColumn2(label: Text('Vehículos'), size: ColumnSize.S, numeric: true),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 110),
+          DataColumn2(label: Text('Vehículos'), size: ColumnSize.S),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 120),
         ],
         rows: [
           for (final client in result.items)

@@ -152,14 +152,14 @@ class _Body extends StatelessWidget {
       child: AppDataTable(
         minWidth: 1000,
         columns: const [
-          DataColumn2(label: Text('Fecha'), fixedWidth: 150),
-          DataColumn2(label: Text('Orden'), fixedWidth: 110),
+          DataColumn2(label: Text('Fecha'), size: ColumnSize.M),
+          DataColumn2(label: Text('Orden'), size: ColumnSize.S),
           DataColumn2(label: Text('Cliente'), size: ColumnSize.L),
-          DataColumn2(label: Text('Placa'), fixedWidth: 120),
-          DataColumn2(label: Text('Método'), fixedWidth: 130),
-          DataColumn2(label: Text('Importe'), fixedWidth: 110, numeric: true),
-          DataColumn2(label: Text('Estado'), fixedWidth: 120),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 90),
+          DataColumn2(label: Text('Placa'), size: ColumnSize.S),
+          DataColumn2(label: Text('Método'), size: ColumnSize.M),
+          DataColumn2(label: Text('Importe'), size: ColumnSize.S, numeric: true),
+          DataColumn2(label: Text('Estado'), size: ColumnSize.M),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 110),
         ],
         rows: [
           for (final payment in result.items)

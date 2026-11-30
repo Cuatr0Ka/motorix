@@ -248,8 +248,8 @@ class _Body extends StatelessWidget {
           DataColumn2(label: Text('Cliente'), size: ColumnSize.L),
           DataColumn2(label: Text('Vehículo'), size: ColumnSize.M),
           DataColumn2(label: Text('Motivo'), size: ColumnSize.L),
-          DataColumn2(label: Text('Estado'), fixedWidth: 130),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 150),
+          DataColumn2(label: Text('Estado'), size: ColumnSize.M),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 170),
         ],
         rows: [
           for (final appointment in result.items)

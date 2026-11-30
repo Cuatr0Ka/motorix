@@ -190,12 +190,12 @@ class _Body extends StatelessWidget {
         minWidth: isAdmin ? 1000 : 900,
         columns: [
           const DataColumn2(label: Text('Cliente'), size: ColumnSize.M),
-          const DataColumn2(label: Text('Teléfono'), fixedWidth: 120),
+          const DataColumn2(label: Text('Teléfono'), size: ColumnSize.M),
           const DataColumn2(label: Text('Vehículo'), size: ColumnSize.M),
           const DataColumn2(label: Text('Servicio'), size: ColumnSize.L),
           const DataColumn2(label: Text('Objetivo'), size: ColumnSize.M),
-          const DataColumn2(label: Text('Estado'), fixedWidth: 110),
-          if (isAdmin) const DataColumn2(label: Text('Acciones'), fixedWidth: 110),
+          const DataColumn2(label: Text('Estado'), size: ColumnSize.M),
+          if (isAdmin) const DataColumn2(label: Text('Acciones'), fixedWidth: 120),
         ],
         rows: [
           for (final m in result.items)

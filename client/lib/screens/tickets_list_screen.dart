@@ -96,12 +96,12 @@ class _Body extends StatelessWidget {
       child: AppDataTable(
         minWidth: 860,
         columns: const [
-          DataColumn2(label: Text('Ticket'), fixedWidth: 120),
-          DataColumn2(label: Text('Fecha'), fixedWidth: 150),
-          DataColumn2(label: Text('Orden'), fixedWidth: 120),
+          DataColumn2(label: Text('Ticket'), size: ColumnSize.M),
+          DataColumn2(label: Text('Fecha'), size: ColumnSize.M),
+          DataColumn2(label: Text('Orden'), size: ColumnSize.M),
           DataColumn2(label: Text('Cliente'), size: ColumnSize.L),
-          DataColumn2(label: Text('Placa'), fixedWidth: 120),
-          DataColumn2(label: Text('Total'), fixedWidth: 120, numeric: true),
+          DataColumn2(label: Text('Placa'), size: ColumnSize.M),
+          DataColumn2(label: Text('Total'), size: ColumnSize.S, numeric: true),
         ],
         rows: [
           for (final ticket in result.items)

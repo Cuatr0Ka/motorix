@@ -132,9 +132,9 @@ class _Body extends StatelessWidget {
           DataColumn2(label: Text('Placa'), size: ColumnSize.S),
           DataColumn2(label: Text('Marca'), size: ColumnSize.M),
           DataColumn2(label: Text('Modelo'), size: ColumnSize.M),
-          DataColumn2(label: Text('Año'), fixedWidth: 80, numeric: true),
+          DataColumn2(label: Text('Año'), size: ColumnSize.S),
           DataColumn2(label: Text('Propietario'), size: ColumnSize.L),
-          DataColumn2(label: Text('Acciones'), fixedWidth: 110),
+          DataColumn2(label: Text('Acciones'), fixedWidth: 120),
         ],
         rows: [
           for (final vehicle in result.items)
