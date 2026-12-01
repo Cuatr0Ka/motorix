@@ -11,6 +11,13 @@ class ReportPeriod {
   String get fromText => iso(from);
   String get toText => iso(to);
 
+  /// Fechas para mostrar en pantalla (dd/MM/aaaa), como en el resto del sistema.
+  String get fromDisplay => _display(from);
+  String get toDisplay => _display(to);
+
+  static String _display(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year.toString().padLeft(4, '0')}';
+
   /// Días del periodo contando los dos extremos.
   int get days => DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays + 1;
 

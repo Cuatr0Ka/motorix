@@ -81,7 +81,7 @@ class _ClientsListScreenState extends State<ClientsListScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 520),
             child: DebouncedSearchField(
               hint: 'Buscar por nombre o teléfono',
               initialValue: provider.search,

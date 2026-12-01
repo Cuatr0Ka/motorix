@@ -71,7 +71,7 @@ class _VehiclesListScreenState extends State<VehiclesListScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 520),
             child: DebouncedSearchField(
               hint: 'Buscar por placa, marca, modelo o propietario',
               initialValue: provider.search,

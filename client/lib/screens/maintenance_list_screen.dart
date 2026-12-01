@@ -104,7 +104,7 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380, minWidth: 280),
+                constraints: const BoxConstraints(maxWidth: 520, minWidth: 280),
                 child: DebouncedSearchField(
                   hint: 'Buscar por cliente o placa',
                   initialValue: provider.search,

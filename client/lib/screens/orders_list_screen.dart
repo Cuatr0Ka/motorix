@@ -86,7 +86,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380, minWidth: 280),
+                constraints: const BoxConstraints(maxWidth: 520, minWidth: 280),
                 child: DebouncedSearchField(
                   hint: widget.mine ? 'Buscar por folio, cliente o placa' : 'Buscar por folio, cliente o placa',
                   initialValue: provider.search,

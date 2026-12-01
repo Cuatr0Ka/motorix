@@ -444,7 +444,7 @@ class _DayBars extends StatelessWidget {
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
                 if (index < 0 || index >= rows.length || index % labelEvery != 0) return const SizedBox.shrink();
-                return SideTitleWidget(meta: meta, child: Text(rows[index].label.substring(5), style: theme.textTheme.bodySmall));
+                return SideTitleWidget(meta: meta, child: Text('${rows[index].label.substring(8, 10)}/${rows[index].label.substring(5, 7)}', style: theme.textTheme.bodySmall));
               },
             ),
           ),

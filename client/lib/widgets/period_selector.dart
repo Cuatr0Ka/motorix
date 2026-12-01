@@ -89,7 +89,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
             chip('month', 'Este mes'),
             chip('range', 'Rango'),
             Text(
-              'Periodo: del ${widget.period.fromText} al ${widget.period.toText}',
+              'Periodo: del ${widget.period.fromDisplay} al ${widget.period.toDisplay}',
               key: const ValueKey('periodo-texto'),
               style: theme.textTheme.bodyMedium,
             ),

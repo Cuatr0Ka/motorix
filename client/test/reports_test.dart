@@ -114,7 +114,7 @@ void main() {
       final api = await openReports(tester, FakeReports());
       final mes = ReportPeriod.month(hoy);
 
-      expect(find.text('Periodo: del ${mes.fromText} al ${mes.toText}'), findsOneWidget);
+      expect(find.text('Periodo: del ${mes.fromDisplay} al ${mes.toDisplay}'), findsOneWidget);
       expect(pedidos(api, 'income').last.query, {'from': mes.fromText, 'to': mes.toText});
     });
 
@@ -124,7 +124,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('periodo-today')));
       await tester.pumpAndSettle();
       final dia = ReportPeriod.today(hoy);
-      expect(find.text('Periodo: del ${dia.fromText} al ${dia.toText}'), findsOneWidget);
+      expect(find.text('Periodo: del ${dia.fromDisplay} al ${dia.toDisplay}'), findsOneWidget);
       expect(pedidos(api, 'income').last.query, {'from': dia.fromText, 'to': dia.toText});
 
       await tester.tap(find.byKey(const ValueKey('periodo-week')));

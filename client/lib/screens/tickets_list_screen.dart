@@ -44,7 +44,7 @@ class _TicketsListScreenState extends State<TicketsListScreen> {
           const PageHeader(title: 'Tickets', subtitle: 'Comprobantes de las órdenes cobradas'),
           const SizedBox(height: AppSpacing.lg),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 520),
             child: DebouncedSearchField(
               hint: 'Buscar por folio, cliente o placa',
               initialValue: provider.search,

@@ -113,7 +113,7 @@ class _UsersScreenState extends State<UsersScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 520),
             child: DebouncedSearchField(
               hint: 'Buscar por usuario, nombre o correo',
               initialValue: provider.search,

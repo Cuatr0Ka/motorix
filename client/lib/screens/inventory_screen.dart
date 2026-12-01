@@ -92,7 +92,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380, minWidth: 280),
+                constraints: const BoxConstraints(maxWidth: 520, minWidth: 280),
                 child: DebouncedSearchField(
                   hint: 'Buscar por código, nombre, categoría o marca',
                   initialValue: provider.search,
