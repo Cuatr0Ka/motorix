@@ -59,6 +59,8 @@ ThemeData buildAppTheme({bool useGoogleFonts = true}) {
     // Caption / etiquetas
     bodySmall: style(AppFontSize.caption, FontWeight.w400, color: AppColors.textSecondary),
     labelMedium: style(AppFontSize.caption, FontWeight.w400, color: AppColors.textSecondary),
+    // Rótulos de grupo (por ejemplo, «Administración» en el menú de la cuenta)
+    labelSmall: style(13, FontWeight.w600, color: AppColors.textSecondary),
   );
 
   final controlShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control));

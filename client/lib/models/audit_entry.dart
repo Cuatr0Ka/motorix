@@ -52,7 +52,21 @@ class AuditEntry {
   final String? entityType;
   final int? entityId;
 
-  String get entityLabel => entityType == null ? '—' : (entityId == null ? entityType! : '${entityType!} #$entityId');
+  static const _entityNames = {
+    'user': 'Usuario',
+    'terms': 'Términos',
+    'settings': 'Configuración',
+    'service_type': 'Tipo de servicio',
+    'part': 'Refacción',
+    'payment': 'Pago',
+    'order': 'Orden',
+  };
+
+  String get entityLabel {
+    if (entityType == null) return '—';
+    final name = _entityNames[entityType] ?? entityType!;
+    return entityId == null ? name : '$name #$entityId';
+  }
 }
 
 /// Una página de la bitácora.

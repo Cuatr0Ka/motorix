@@ -106,20 +106,20 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               SizedBox(
-                width: 160,
+                width: 190,
                 child: TextField(
                   key: const ValueKey('bitacora-desde'),
                   controller: _from,
-                  decoration: const InputDecoration(labelText: 'Desde (AAAA-MM-DD)'),
+                  decoration: const InputDecoration(labelText: 'Desde', hintText: 'AAAA-MM-DD'),
                   onSubmitted: (_) => _applyDates(),
                 ),
               ),
               SizedBox(
-                width: 160,
+                width: 190,
                 child: TextField(
                   key: const ValueKey('bitacora-hasta'),
                   controller: _to,
-                  decoration: const InputDecoration(labelText: 'Hasta (AAAA-MM-DD)'),
+                  decoration: const InputDecoration(labelText: 'Hasta', hintText: 'AAAA-MM-DD'),
                   onSubmitted: (_) => _applyDates(),
                 ),
               ),

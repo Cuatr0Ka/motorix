@@ -60,7 +60,7 @@ void main() {
       expect(find.text('Usuario creado'), findsWidgets); // chip de la acción (también está en el filtro)
       expect(find.text('Inicio de sesión fallido'), findsWidgets);
       expect(find.textContaining('Recepción'), findsWidgets);
-      expect(find.textContaining('user #3'), findsWidgets);
+      expect(find.textContaining('Usuario #3'), findsWidgets);
     });
 
     for (final role in ['RECEPTIONIST', 'MECHANIC']) {

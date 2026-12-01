@@ -98,7 +98,19 @@ class SourceChip extends StatelessWidget {
   final SettingSource source;
 
   @override
-  Widget build(BuildContext context) => StatusChip(label: source.label, tone: _toneOf(source));
+  Widget build(BuildContext context) {
+    // Lo normal (valor guardado) se ve discreto; solo lo que no está guardado conserva la pastilla de color.
+    if (source != SettingSource.stored) return StatusChip(label: source.label, tone: _toneOf(source));
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.check, size: 18, color: AppColors.success),
+        const SizedBox(width: AppSpacing.xs),
+        Text(source.label, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
 }
 
 class _ShopTab extends StatelessWidget {

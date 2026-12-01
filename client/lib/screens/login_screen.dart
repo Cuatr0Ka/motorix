@@ -53,10 +53,10 @@ class _LoginScreenState extends State<LoginScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Bienvenido', style: theme.textTheme.headlineMedium),
+          Text('Acceso al taller', style: theme.textTheme.headlineMedium),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Inicia sesión para continuar',
+            'Entra con tu usuario o correo.',
             style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -234,8 +234,6 @@ class _BrandPanel extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          const Positioned(right: 40, top: -160, child: _Ring(size: 420)),
-          const Positioned(left: -140, bottom: -180, child: _Ring(size: 460)),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.xxl * 2),
             child: Column(
@@ -251,26 +249,6 @@ class _BrandPanel extends StatelessWidget {
                     fontSize: 40,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                Container(
-                  width: 48,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 400),
-                  child: Text(
-                    'La gestión de tu taller, en un solo lugar.',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: AppColors.onSidebar.withValues(alpha: 0.85),
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ),
                 const Spacer(),
                 Text(
                   '© 2026 Motorix',
@@ -280,25 +258,6 @@ class _BrandPanel extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Círculo de contorno tenue usado como adorno del panel de marca.
-class _Ring extends StatelessWidget {
-  const _Ring({required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.25), width: 2),
       ),
     );
   }
