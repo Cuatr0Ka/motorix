@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/data.dart';
 import 'helpers/fake_api.dart';
 
 Finder menuItem(String label) => find.descendant(of: find.byType(NavigationRail), matching: find.text(label));
@@ -44,6 +45,7 @@ void main() {
     useDesktopWindow(tester);
     await pumpAppSignedIn(tester, FakeApi());
 
+    await hoverMenu(tester);
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
     expect(find.text('¿Seguro que quieres cerrar sesión?'), findsOneWidget);
@@ -57,6 +59,7 @@ void main() {
     useDesktopWindow(tester);
     await pumpAppSignedIn(tester, FakeApi());
 
+    await hoverMenu(tester);
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Confirmar'));
@@ -66,18 +69,32 @@ void main() {
     expect(find.byKey(const ValueKey('saludo')), findsNothing);
   });
 
-  testWidgets('test_el_sidebar_arranca_colapsado_en_ventanas_angostas_y_se_puede_expandir', (tester) async {
-    useDesktopWindow(tester, width: 900);
+  testWidgets('test_el_menu_arranca_pequeno_se_despliega_con_el_mouse_y_vuelve_a_achicarse', (tester) async {
+    useDesktopWindow(tester);
     await pumpAppSignedIn(tester, FakeApi());
 
-    expect(tester.getSize(find.byType(NavigationRail)).width, closeTo(72, 1));
+    expect(tester.getSize(find.byType(NavigationRail)).width, closeTo(72, 1), reason: 'en reposo solo muestra íconos');
 
-    await tester.tap(find.byTooltip('Expandir menú'));
+    final gesture = await hoverMenu(tester);
+    // El ancho mínimo desplegado es 280; con la fuente de pruebas (Ahem, más ancha que la real) puede ser un poco mayor.
+    expect(tester.getSize(find.byType(NavigationRail)).width, greaterThanOrEqualTo(279), reason: 'con el mouse encima se despliega');
+
+    await gesture.moveTo(const Offset(900, 400));
     await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(NavigationRail)).width, closeTo(72, 1), reason: 'al salir el mouse se achica');
+  });
 
-    // El ancho mínimo del sidebar expandido es 260; con la fuente de pruebas (Ahem, más ancha que la real)
-    // la etiqueta «Mantenimientos» puede ensancharlo un poco.
-    expect(tester.getSize(find.byType(NavigationRail)).width, greaterThanOrEqualTo(259));
+  testWidgets('test_el_boton_del_menu_lo_deja_fijo_desplegado', (tester) async {
+    useDesktopWindow(tester);
+    await pumpAppSignedIn(tester, FakeApi());
+
+    await tester.tap(find.byTooltip('Dejar el menú fijo'));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(NavigationRail)).width, greaterThanOrEqualTo(279));
+
+    await tester.tap(find.byTooltip('Soltar el menú'));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(NavigationRail)).width, closeTo(72, 1));
   });
 
   testWidgets('test_los_accesos_directos_de_inicio_llevan_a_la_seccion', (tester) async {

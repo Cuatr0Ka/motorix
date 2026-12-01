@@ -630,6 +630,7 @@ void main() {
       final fake = FakeNotifications();
       await pumpAppSignedIn(tester, FakeApi(role: 'ADMIN', handler: fake.handler()));
 
+      await hoverMenu(tester);
       await tester.tap(find.text('Cerrar sesión'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Confirmar'));

@@ -227,28 +227,58 @@ class _AppShellState extends State<AppShell> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final expanded = context.watch<SidebarProvider>().isExpanded(constraints.maxWidth);
+        final sidebar = context.watch<SidebarProvider>();
+        final expanded = sidebar.isExpanded();
         return Scaffold(
-          body: Row(
+          // El menú se dibuja encima del contenido: al desplegarse con el mouse no empuja ni reacomoda las pantallas.
+          // Solo si se deja fijo (botón de menú) el contenido cede el espacio.
+          body: Stack(
             children: [
-              _Sidebar(
-                user: user,
-                expanded: expanded,
-                windowWidth: constraints.maxWidth,
-                onLogout: _confirmLogout,
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    _Header(user: user, title: navigation.current.title),
-                    const Divider(),
-                    Expanded(
-                      child: Navigator(
-                        key: _contentNavigator,
-                        onGenerateInitialRoutes: (navigator, initialRoute) => [_routeFor(_shown)],
-                      ),
+              Row(
+                children: [
+                  AnimatedContainer(
+                    duration: AppDurations.sidebar,
+                    curve: AppCurves.standard,
+                    width: sidebar.pinned ? AppLayout.sidebarExpanded : AppLayout.sidebarCollapsed,
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        _Header(user: user, title: navigation.current.title),
+                        const Divider(),
+                        Expanded(
+                          child: Navigator(
+                            key: _contentNavigator,
+                            onGenerateInitialRoutes: (navigator, initialRoute) => [_routeFor(_shown)],
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
+                ],
+              ),
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                child: MouseRegion(
+                  key: const ValueKey('menu-lateral'),
+                  onEnter: (_) => context.read<SidebarProvider>().setHovering(true),
+                  onExit: (_) => context.read<SidebarProvider>().setHovering(false),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      boxShadow: expanded && !sidebar.pinned
+                          ? const [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(4, 0))]
+                          : const [],
+                    ),
+                    child: _Sidebar(
+                      user: user,
+                      expanded: expanded,
+                      pinned: sidebar.pinned,
+                      windowWidth: constraints.maxWidth,
+                      onLogout: _confirmLogout,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -263,12 +293,14 @@ class _Sidebar extends StatelessWidget {
   const _Sidebar({
     required this.user,
     required this.expanded,
+    required this.pinned,
     required this.windowWidth,
     required this.onLogout,
   });
 
   final AppUser user;
   final bool expanded;
+  final bool pinned;
   final double windowWidth;
   final VoidCallback onLogout;
 
@@ -291,10 +323,10 @@ class _Sidebar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Tooltip(
-                  message: expanded ? 'Contraer menú' : 'Expandir menú',
+                  message: pinned ? 'Soltar el menú' : 'Dejar el menú fijo',
                   child: IconButton(
                     onPressed: () => context.read<SidebarProvider>().toggle(windowWidth),
-                    icon: Icon(expanded ? Icons.menu_open : Icons.menu, color: AppColors.onSidebar),
+                    icon: Icon(pinned ? Icons.menu_open : Icons.menu, color: AppColors.onSidebar),
                   ),
                 ),
                 _RailLabel(

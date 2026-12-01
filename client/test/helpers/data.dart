@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -388,4 +390,14 @@ Map<String, dynamic> ticketJson(
       'generatedAt': '2030-10-11T15:10:00.000Z',
     },
   };
+}
+
+/// Pone el mouse sobre el menú lateral para que se despliegue (en reposo solo muestra los íconos).
+Future<TestGesture> hoverMenu(WidgetTester tester) async {
+  final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+  await gesture.addPointer(location: Offset.zero);
+  addTearDown(gesture.removePointer);
+  await gesture.moveTo(tester.getCenter(find.byType(NavigationRail)));
+  await tester.pumpAndSettle();
+  return gesture;
 }
