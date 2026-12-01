@@ -88,16 +88,14 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   for (var start = 0; start < tiles.length; start += perRow) ...[
                     if (start > 0) const SizedBox(height: AppSpacing.lg),
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var i = 0; i < perRow; i++) ...[
-                            if (i > 0) const SizedBox(width: AppSpacing.lg),
-                            Expanded(child: start + i < tiles.length ? tiles[start + i] : const SizedBox.shrink()),
-                          ],
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var i = 0; i < perRow; i++) ...[
+                          if (i > 0) const SizedBox(width: AppSpacing.lg),
+                          Expanded(child: start + i < tiles.length ? tiles[start + i] : const SizedBox.shrink()),
                         ],
-                      ),
+                      ],
                     ),
                   ],
                 ],

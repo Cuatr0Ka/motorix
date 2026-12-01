@@ -28,7 +28,7 @@ class AppDataTable extends StatelessWidget {
         columns: columns,
         rows: rows,
         minWidth: minWidth,
-        columnSpacing: AppSpacing.lg,
+        columnSpacing: AppSpacing.xl,
         horizontalMargin: AppSpacing.lg,
         headingRowHeight: 56,
         dataRowHeight: 64,

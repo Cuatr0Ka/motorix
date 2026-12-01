@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Acceso al taller', style: theme.textTheme.headlineMedium),
+          Text('Acceso al taller', style: theme.textTheme.headlineMedium?.copyWith(fontSize: 34)),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'Entra con tu usuario o correo.',
@@ -100,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
           FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
             onPressed: session.isLoading ? null : _submit,
             child: session.isLoading
                 ? const SizedBox(
@@ -128,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.xl),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 400),
+                constraints: const BoxConstraints(maxWidth: 440),
                 child: wide
                     ? form
                     : Container(
@@ -217,7 +217,7 @@ class _DiagonalClipper extends CustomClipper<Path> {
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
-/// Panel de marca visible en pantallas anchas.
+/// Panel de marca visible en pantallas anchas: el nombre y el recorrido que sigue cada orden en el taller.
 class _BrandPanel extends StatelessWidget {
   const _BrandPanel();
 
@@ -232,31 +232,118 @@ class _BrandPanel extends StatelessWidget {
           colors: [AppColors.sidebar, AppColors.sidebarActive],
         ),
       ),
-      child: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.xxl * 2),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.xxl * 2, AppSpacing.xxl + AppSpacing.lg, AppSpacing.xxl * 3, AppSpacing.xxl),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                const Spacer(),
-                const _Logo(size: 104, light: true),
-                const SizedBox(height: AppSpacing.xl),
+                const _Logo(size: 72, light: true),
+                const SizedBox(width: AppSpacing.lg),
                 Text(
                   'Motorix',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: AppColors.onSidebar,
-                    fontSize: 40,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  '© 2026 Motorix',
-                  style: theme.textTheme.bodySmall?.copyWith(color: AppColors.onSidebarMuted),
+                  style: theme.textTheme.headlineMedium?.copyWith(color: AppColors.onSidebar, fontSize: 40),
                 ),
               ],
             ),
+            // El recorrido se centra en el espacio libre y, si la ventana es muy baja, se reduce en lugar de desbordarse.
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: SizedBox(width: 580, child: _OrderJourney(compact: MediaQuery.sizeOf(context).height < 680)),
+                ),
+              ),
+            ),
+            Text(
+              '© 2026 Motorix',
+              style: theme.textTheme.bodySmall?.copyWith(color: AppColors.onSidebarMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Los estados por los que pasa una orden de servicio, de la recepción a la entrega.
+/// Es el recorrido real del sistema (ver `OrderStatus`), no un adorno.
+class _OrderJourney extends StatelessWidget {
+  const _OrderJourney({this.compact = false});
+
+  /// En ventanas bajas se muestran solo los nombres de los estados.
+  final bool compact;
+
+  static const _steps = [
+    ('Recibido', 'El vehículo llega al taller'),
+    ('Diagnóstico', 'Se revisa el vehículo'),
+    ('En reparación', 'El mecánico trabaja en él'),
+    ('Terminado', 'Listo para cobrar'),
+    ('Entregado', 'Se entrega con su ticket'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 520),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Cada orden, de la recepción a la entrega',
+            style: theme.textTheme.titleMedium?.copyWith(color: AppColors.onSidebar, fontSize: 26, fontWeight: FontWeight.w600),
           ),
+          const SizedBox(height: AppSpacing.xxl),
+          for (var i = 0; i < _steps.length; i++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: 24,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 14,
+                          height: 14,
+                          margin: const EdgeInsets.only(top: 5),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: i == _steps.length - 1 ? AppColors.primary : Colors.transparent,
+                            border: Border.all(color: AppColors.primary, width: 2),
+                          ),
+                        ),
+                        if (i < _steps.length - 1)
+                          Expanded(
+                            child: Container(width: 2, color: AppColors.primary.withValues(alpha: 0.45)),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.lg),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(_steps[i].$1, style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.onSidebar, fontSize: 20)),
+                          if (!compact)
+                            Text(
+                              _steps[i].$2,
+                              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.onSidebarMuted),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

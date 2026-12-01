@@ -321,8 +321,8 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      width: 260,
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      width: 320,
+      padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -337,7 +337,7 @@ class _StatCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(label, style: theme.textTheme.bodySmall),
-                Text(value, style: theme.textTheme.headlineSmall),
+                Text(value, style: theme.textTheme.headlineMedium),
               ],
             ),
           ),
@@ -371,24 +371,32 @@ class _SimpleTable extends StatelessWidget {
 
     if (rows.isEmpty) return Text('Sin datos en este periodo', style: theme.textTheme.bodySmall);
     return Container(
-      decoration: BoxDecoration(border: Border.all(color: AppColors.outline), borderRadius: BorderRadius.circular(AppRadius.control)),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.outline),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
+      ),
       child: Column(
         children: [
           Container(
-            color: AppColors.primary,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+            color: AppColors.background,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
             child: Row(
               children: [
                 for (var i = 0; i < headers.length; i++)
-                  cell(Text(headers[i], style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)), i),
+                  cell(Text(headers[i], style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)), i),
               ],
             ),
           ),
           for (var r = 0; r < rows.length; r++)
             Container(
               key: ValueKey('$keyPrefix-$r'),
-              color: r.isEven ? AppColors.surface : AppColors.background,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+              decoration: const BoxDecoration(
+                color: AppColors.surface,
+                border: Border(top: BorderSide(color: AppColors.outline)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
               child: Row(
                 children: [
                   for (var i = 0; i < headers.length; i++)

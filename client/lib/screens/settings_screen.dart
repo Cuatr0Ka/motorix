@@ -124,7 +124,12 @@ class _ShopTab extends StatelessWidget {
       if (provider.error != null) return ErrorView(message: provider.error!, onRetry: provider.load);
       return const LoadingView();
     }
-    return SingleChildScrollView(child: _ShopForm(snapshot: snapshot));
+    return SingleChildScrollView(
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: _ShopForm(snapshot: snapshot)),
+      ),
+    );
   }
 }
 
@@ -239,7 +244,7 @@ class _ShopFormState extends State<_ShopForm> {
         children: [
           Row(
             children: [
-              Text(label, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+              Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600))),
               const SizedBox(width: AppSpacing.sm),
               KeyedSubtree(key: ValueKey('origen-$sourceKey'), child: SourceChip(source: snapshot.sourceOf(sourceKey))),
             ],
@@ -331,7 +336,12 @@ class _MaintenanceTab extends StatelessWidget {
       if (provider.error != null) return ErrorView(message: provider.error!, onRetry: provider.load);
       return const LoadingView();
     }
-    return SingleChildScrollView(child: _MaintenanceForm(snapshot: snapshot));
+    return SingleChildScrollView(
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: _MaintenanceForm(snapshot: snapshot)),
+      ),
+    );
   }
 }
 
@@ -414,7 +424,7 @@ class _MaintenanceFormState extends State<_MaintenanceForm> {
         children: [
           Row(
             children: [
-              Text(label, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+              Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600))),
               const SizedBox(width: AppSpacing.sm),
               KeyedSubtree(key: ValueKey('origen-$sourceKey'), child: SourceChip(source: snapshot.sourceOf(sourceKey))),
             ],
