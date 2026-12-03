@@ -1,0 +1,18 @@
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(fuentes/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(fuentes/ibm-plex-sans-latin-600-normal.woff2)}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;src:url(fuentes/ibm-plex-sans-latin-700-normal.woff2)}
+@page{size:280mm 430mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#6B6F76}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"IBM Plex Sans",Arial,sans-serif}
+.cartel{width:280mm;height:430mm;overflow:hidden;position:relative;transform-origin:0 0;font-family:"IBM Plex Sans",Arial,sans-serif;line-height:1.2}
+.cartel.gris{filter:grayscale(1)}
+.barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#2B2325;color:#fff;font:14px/1.2 "IBM Plex Sans",Arial,sans-serif}
+.barra a{color:#fff;margin-right:8px}.barra a.desc{border:1px solid #C9BEBC;border-radius:6px;padding:11px 12px;text-decoration:none;margin:0}
+.barra button{font:inherit;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #C9BEBC;background:transparent;color:#fff;cursor:pointer}
+.barra button[aria-pressed="true"]{background:#fff;color:#2B2325}
+.barra :focus-visible{outline:3px solid #E8B9BD;outline-offset:2px}
+#estado{margin-left:auto}
+#marco{margin:16px auto;overflow:hidden}
+body.embed #marco{margin:0}body.embed{overflow:hidden;background:transparent}
+@media print{html,body{background:none}.barra{display:none}#marco{margin:0;width:auto!important;height:auto!important}.cartel{transform:none!important;filter:none}}
