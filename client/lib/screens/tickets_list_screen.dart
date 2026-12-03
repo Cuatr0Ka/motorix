@@ -37,7 +37,7 @@ class _TicketsListScreenState extends State<TicketsListScreen> {
     final provider = context.watch<TicketsProvider>();
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

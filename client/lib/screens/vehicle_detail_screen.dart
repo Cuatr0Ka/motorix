@@ -73,7 +73,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
     final vehicle = _vehicle;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

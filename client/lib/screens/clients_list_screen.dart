@@ -63,7 +63,7 @@ class _ClientsListScreenState extends State<ClientsListScreen> {
     final canEdit = context.watch<SessionProvider>().user?.canEditRecords ?? false;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

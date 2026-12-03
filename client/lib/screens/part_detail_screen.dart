@@ -116,7 +116,7 @@ class _PartDetailView extends StatelessWidget {
     final part = provider.part;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

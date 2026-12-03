@@ -68,7 +68,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     final provider = context.watch<PartsProvider>();
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -100,7 +100,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<StockStatus?>(
                   key: const ValueKey('filtro-estado-stock'),
                   initialValue: provider.stockFilter,

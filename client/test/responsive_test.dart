@@ -71,6 +71,63 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'Mis órdenes');
   });
 
+  group('celular (menos de 720 px)', () {
+    testWidgets('test_en_celular_el_menu_es_un_cajon_y_no_una_franja_fija', (tester) async {
+      useDesktopWindow(tester, width: 390, height: 780);
+      await pumpAppSignedIn(tester, FakeApi(role: 'ADMIN', handler: allHandler()));
+
+      expect(find.byType(NavigationRail), findsNothing, reason: 'sin franja de íconos al abrir');
+      expect(find.byTooltip('Abrir el menú'), findsOneWidget, reason: 'botón de menú en el encabezado');
+      expect(find.byTooltip('Opciones de la cuenta'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Abrir el menú'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationRail), findsOneWidget, reason: 'el cajón muestra el menú completo');
+      for (final label in ['Inicio', 'Clientes', 'Vehículos', 'Citas', 'Órdenes', 'Inventario']) {
+        expect(find.descendant(of: find.byType(NavigationRail), matching: find.text(label)), findsOneWidget,
+            reason: '$label en el cajón');
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('test_elegir_una_seccion_en_el_cajon_navega_y_lo_cierra', (tester) async {
+      useDesktopWindow(tester, width: 390, height: 780);
+      await pumpAppSignedIn(tester, FakeApi(role: 'ADMIN', handler: allHandler()));
+
+      await tester.tap(find.byTooltip('Abrir el menú'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(NavigationRail), matching: find.text('Clientes')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NavigationRail), findsNothing, reason: 'el cajón se cierra al elegir una sección');
+      expect(find.text('Clientes'), findsWidgets, reason: 'el encabezado muestra la sección elegida');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('test_en_celular_el_titulo_del_encabezado_no_se_parte_en_varias_lineas', (tester) async {
+      useDesktopWindow(tester, width: 360, height: 700);
+      await pumpAppSignedIn(tester, FakeApi(role: 'ADMIN', handler: allHandler()));
+
+      final titulo = tester.getSize(find.descendant(of: find.byType(AppBar).evaluate().isEmpty ? find.byType(Scaffold).first : find.byType(AppBar), matching: find.text('Inicio')).first);
+      expect(titulo.height, lessThan(40), reason: 'el título cabe en una sola línea');
+    });
+
+    for (final width in [360.0, 390.0, 600.0]) {
+      testWidgets('test_las_secciones_se_muestran_sin_desbordes_con_celular_de_${width.toInt()}_px', (tester) async {
+        useDesktopWindow(tester, width: width, height: 780);
+        await pumpAppSignedIn(tester, FakeApi(role: 'ADMIN', handler: allHandler()));
+
+        for (final section in ['Clientes', 'Vehículos', 'Citas', 'Órdenes', 'Inicio']) {
+          await tester.tap(find.byTooltip('Abrir el menú'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.descendant(of: find.byType(NavigationRail), matching: find.text(section)));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: 'sin desbordes en "$section" a $width px');
+        }
+      });
+    }
+  });
+
   testWidgets('test_con_reducir_movimiento_activado_la_navegacion_no_anima', (tester) async {
     useDesktopWindow(tester);
     tester.platformDispatcher.accessibilityFeaturesTestValue =

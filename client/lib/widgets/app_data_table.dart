@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,23 @@ class AppDataTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = AppLayout.isCompact(context);
+    // En celular las columnas chicas (folio, fecha, placa) pasan a tamaño mediano para que sus textos no se partan.
+    final shownColumns = compact
+        ? [
+            for (final c in columns)
+              c.size == ColumnSize.S && c.fixedWidth == null
+                  ? DataColumn2(
+                      label: c.label,
+                      tooltip: c.tooltip,
+                      numeric: c.numeric,
+                      onSort: c.onSort,
+                      size: ColumnSize.M,
+                      headingRowAlignment: c.headingRowAlignment,
+                    )
+                  : c,
+          ]
+        : columns;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -25,13 +43,14 @@ class AppDataTable extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: DataTable2(
-        columns: columns,
+        columns: shownColumns,
         rows: rows,
-        minWidth: minWidth,
-        columnSpacing: AppSpacing.xl,
-        horizontalMargin: AppSpacing.lg,
-        headingRowHeight: 56,
-        dataRowHeight: 64,
+        // Cada columna conserva al menos ~130 px: en celular la tabla se desplaza de lado en lugar de partir los textos.
+        minWidth: math.max(minWidth, columns.length * (compact ? 150.0 : 130.0)),
+        columnSpacing: compact ? AppSpacing.md : AppSpacing.xl,
+        horizontalMargin: compact ? AppSpacing.md : AppSpacing.lg,
+        headingRowHeight: AppLayout.isCompact(context) ? 48 : 56,
+        dataRowHeight: AppLayout.isCompact(context) ? 56 : 64,
         showCheckboxColumn: false,
       ),
     );

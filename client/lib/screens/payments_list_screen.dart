@@ -57,7 +57,7 @@ class _PaymentsListScreenState extends State<PaymentsListScreen> {
     final provider = context.watch<PaymentsProvider>();
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -77,7 +77,7 @@ class _PaymentsListScreenState extends State<PaymentsListScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<PaymentStatus?>(
                   key: const ValueKey('filtro-estado-pago'),
                   initialValue: provider.statusFilter,
@@ -91,7 +91,7 @@ class _PaymentsListScreenState extends State<PaymentsListScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<PaymentMethod?>(
                   key: const ValueKey('filtro-metodo-pago'),
                   initialValue: provider.methodFilter,

@@ -14,24 +14,46 @@ class PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        if (onBack != null) ...[
-          IconButton(tooltip: 'Volver', onPressed: onBack, icon: const Icon(Icons.arrow_back)),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-        Expanded(
-          child: Column(
+    // En celular el subtítulo se omite: el título ya dice de qué trata la pantalla y el espacio vertical es escaso.
+    Widget titleBlock({required bool narrow}) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: theme.textTheme.headlineMedium, overflow: TextOverflow.ellipsis),
+            if (subtitle != null && !narrow) Text(subtitle!, style: theme.textTheme.bodySmall),
+          ],
+        );
+    final back = onBack == null
+        ? null
+        : IconButton(tooltip: 'Volver', onPressed: onBack, icon: const Icon(Icons.arrow_back));
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // En celular el título necesita todo el ancho: las acciones pasan debajo, en una fila que se acomoda sola.
+        if (constraints.maxWidth < 560 && actions.isNotEmpty) {
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: theme.textTheme.headlineMedium, overflow: TextOverflow.ellipsis),
-              if (subtitle != null) Text(subtitle!, style: theme.textTheme.bodySmall),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (back != null) ...[back, const SizedBox(width: AppSpacing.sm)],
+                  Expanded(child: titleBlock(narrow: true)),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: actions),
             ],
-          ),
-        ),
-        for (final action in actions) ...[const SizedBox(width: AppSpacing.sm), action],
-      ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (back != null) ...[back, const SizedBox(width: AppSpacing.sm)],
+            Expanded(child: titleBlock(narrow: false)),
+            for (final action in actions) ...[const SizedBox(width: AppSpacing.sm), action],
+          ],
+        );
+      },
     );
   }
 }

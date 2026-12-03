@@ -144,7 +144,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
         if (!didPop) _confirmExit();
       },
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: AppLayout.pagePadding(context),
         child: Align(
           alignment: Alignment.topLeft,
           child: ConstrainedBox(

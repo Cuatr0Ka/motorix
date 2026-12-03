@@ -108,7 +108,7 @@ class _TermsAdminScreenState extends State<TermsAdminScreen> {
     }
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

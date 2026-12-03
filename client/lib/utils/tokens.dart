@@ -78,4 +78,21 @@ class AppLayout {
   static const double sidebarExpanded = 280;
   static const double sidebarCollapsed = 72;
   static const double collapseBreakpoint = 1000;
+
+  /// Por debajo de este ancho (celular) el menú pasa a un cajón lateral y el encabezado se compacta.
+  static const double compactBreakpoint = 720;
+
+  /// Si la pantalla es de celular (menos de [compactBreakpoint] px de ancho).
+  static bool isCompact(BuildContext context) => MediaQuery.sizeOf(context).width < compactBreakpoint;
+
+  /// Relleno de las pantallas de contenido: más holgado en escritorio y más ajustado en celular.
+  static EdgeInsets pagePadding(BuildContext context) =>
+      EdgeInsets.all(isCompact(context) ? AppSpacing.lg : AppSpacing.xl);
+
+  /// Ancho de un filtro: el [regular] en escritorio; en celular, la mitad de la fila para que quepan dos por línea.
+  static double filterWidth(BuildContext context, double regular) {
+    if (!isCompact(context)) return regular;
+    final available = MediaQuery.sizeOf(context).width - 2 * AppSpacing.lg - AppSpacing.md;
+    return (available / 2).clamp(120, regular).toDouble();
+  }
 }

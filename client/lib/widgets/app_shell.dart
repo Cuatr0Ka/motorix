@@ -227,6 +227,40 @@ class _AppShellState extends State<AppShell> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        // En celular no hay franja de íconos: el menú vive en un cajón que se abre con el botón de menú.
+        if (constraints.maxWidth < AppLayout.compactBreakpoint) {
+          return Scaffold(
+            drawer: Drawer(
+              width: AppLayout.sidebarExpanded,
+              backgroundColor: AppColors.sidebar,
+              shape: const RoundedRectangleBorder(),
+              child: SafeArea(
+                child: _Sidebar(
+                  user: user,
+                  expanded: true,
+                  pinned: false,
+                  compact: true,
+                  windowWidth: constraints.maxWidth,
+                  onLogout: _confirmLogout,
+                ),
+              ),
+            ),
+            body: SafeArea(
+              child: Column(
+                children: [
+                  _Header(user: user, title: navigation.current.title, compact: true),
+                  const Divider(),
+                  Expanded(
+                    child: Navigator(
+                      key: _contentNavigator,
+                      onGenerateInitialRoutes: (navigator, initialRoute) => [_routeFor(_shown)],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         final sidebar = context.watch<SidebarProvider>();
         final expanded = sidebar.isExpanded();
         return Scaffold(
@@ -296,11 +330,15 @@ class _Sidebar extends StatelessWidget {
     required this.pinned,
     required this.windowWidth,
     required this.onLogout,
+    this.compact = false,
   });
 
   final AppUser user;
   final bool expanded;
   final bool pinned;
+
+  /// Dentro del cajón de celular: sin botón para fijar el menú y se cierra al elegir una sección.
+  final bool compact;
   final double windowWidth;
   final VoidCallback onLogout;
 
@@ -315,20 +353,29 @@ class _Sidebar extends StatelessWidget {
           minExtendedWidth: AppLayout.sidebarExpanded,
           minWidth: AppLayout.sidebarCollapsed,
           selectedIndex: selected < 0 ? null : selected,
-          onDestinationSelected: (index) => navigation.goTo(sections[index]),
+          onDestinationSelected: (index) {
+            navigation.goTo(sections[index]);
+            if (compact) Scaffold.maybeOf(context)?.closeDrawer();
+          },
           labelType: NavigationRailLabelType.none,
           leading: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Tooltip(
-                  message: pinned ? 'Soltar el menú' : 'Dejar el menú fijo',
-                  child: IconButton(
-                    onPressed: () => context.read<SidebarProvider>().toggle(windowWidth),
-                    icon: Icon(pinned ? Icons.menu_open : Icons.menu, color: AppColors.onSidebar),
+                if (compact)
+                  const Padding(
+                    padding: EdgeInsets.only(left: AppSpacing.md),
+                    child: Icon(Icons.build_circle_outlined, color: AppColors.onSidebar),
+                  )
+                else
+                  Tooltip(
+                    message: pinned ? 'Soltar el menú' : 'Dejar el menú fijo',
+                    child: IconButton(
+                      onPressed: () => context.read<SidebarProvider>().toggle(windowWidth),
+                      icon: Icon(pinned ? Icons.menu_open : Icons.menu, color: AppColors.onSidebar),
+                    ),
                   ),
-                ),
                 _RailLabel(
                   'Motorix',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.onSidebar),
@@ -366,7 +413,10 @@ class _Sidebar extends StatelessWidget {
               child: Tooltip(
                 message: expanded ? '' : 'Cerrar sesión',
                 child: TextButton(
-                  onPressed: onLogout,
+                  onPressed: () {
+                    if (compact) Scaffold.maybeOf(context)?.closeDrawer();
+                    onLogout();
+                  },
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -448,20 +498,33 @@ class _AccountMenuRow extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.user, required this.title});
+  const _Header({required this.user, required this.title, this.compact = false});
 
   final AppUser user;
   final String title;
+
+  /// En celular: botón de menú a la izquierda, título en una línea y cuenta reducida a su inicial.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
       color: AppColors.surface,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.md),
+      padding: EdgeInsets.symmetric(horizontal: compact ? AppSpacing.sm : AppSpacing.xl, vertical: AppSpacing.sm),
       child: Row(
         children: [
-          Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+          if (compact)
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Abrir el menú',
+                onPressed: () => Scaffold.of(context).openDrawer(),
+                icon: const Icon(Icons.menu),
+              ),
+            ),
+          Expanded(
+            child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMedium),
+          ),
           const NotificationBell(),
           const SizedBox(width: AppSpacing.sm),
           // El nombre y la flecha son el botón del menú de la cuenta (administración y cambio de contraseña).
@@ -474,16 +537,27 @@ class _Header extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(user.name, style: theme.textTheme.bodyLarge),
-                      Text(user.role.label, style: theme.textTheme.bodySmall),
-                    ],
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  const Icon(Icons.arrow_drop_down, color: AppColors.textSecondary),
+                  if (compact)
+                    CircleAvatar(
+                      radius: 16,
+                      backgroundColor: AppColors.primary,
+                      child: Text(
+                        user.name.isEmpty ? '?' : user.name.characters.first.toUpperCase(),
+                        style: theme.textTheme.labelLarge?.copyWith(color: Colors.white),
+                      ),
+                    )
+                  else ...[
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(user.name, style: theme.textTheme.bodyLarge),
+                        Text(user.role.label, style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    const Icon(Icons.arrow_drop_down, color: AppColors.textSecondary),
+                  ],
                 ],
               ),
             ),

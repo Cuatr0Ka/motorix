@@ -89,7 +89,7 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
     final isAdmin = context.watch<SessionProvider>().user?.role == UserRole.admin;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -112,7 +112,7 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<MaintenanceIndicator?>(
                   key: const ValueKey('filtro-indicador'),
                   initialValue: provider.indicatorFilter,

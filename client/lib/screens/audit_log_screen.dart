@@ -94,7 +94,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
     }
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -124,7 +124,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<int?>(
                   key: const ValueKey('bitacora-usuario'),
                   initialValue: provider.userId,
@@ -138,7 +138,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                 ),
               ),
               SizedBox(
-                width: 230,
+                width: AppLayout.filterWidth(context, 230),
                 child: DropdownButtonFormField<String?>(
                   key: const ValueKey('bitacora-accion'),
                   initialValue: provider.action,

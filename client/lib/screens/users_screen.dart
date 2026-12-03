@@ -96,7 +96,7 @@ class _UsersScreenState extends State<UsersScreen> {
     final currentId = context.watch<SessionProvider>().user?.id;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

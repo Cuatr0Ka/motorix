@@ -219,7 +219,7 @@ class _OrderDetailView extends StatelessWidget {
     final canRecordMaintenance = role == UserRole.admin || role == UserRole.mechanic;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

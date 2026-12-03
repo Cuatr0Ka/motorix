@@ -61,7 +61,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
     final provider = context.watch<OrdersProvider>();
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -94,7 +94,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                 ),
               ),
               SizedBox(
-                width: 220,
+                width: AppLayout.filterWidth(context, 220),
                 child: DropdownButtonFormField<OrderStatus?>(
                   key: const ValueKey('filtro-estado-orden'),
                   initialValue: provider.statusFilter,
@@ -110,7 +110,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
               ),
               if (!widget.mine)
                 SizedBox(
-                  width: 220,
+                  width: AppLayout.filterWidth(context, 220),
                   child: MechanicDropdown(
                     key: const ValueKey('filtro-mecanico-orden'),
                     label: 'Mecánico',

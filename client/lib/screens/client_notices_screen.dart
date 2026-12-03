@@ -60,7 +60,7 @@ class _ClientNoticesScreenState extends State<ClientNoticesScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<ClientNoticesProvider>();
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

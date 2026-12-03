@@ -123,7 +123,7 @@ class _AppointmentsListScreenState extends State<AppointmentsListScreen> {
     final provider = context.watch<AppointmentsProvider>();
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -153,7 +153,7 @@ class _AppointmentsListScreenState extends State<AppointmentsListScreen> {
                 ),
               ),
               SizedBox(
-                width: 200,
+                width: AppLayout.filterWidth(context, 200),
                 child: DropdownButtonFormField<AppointmentStatus?>(
                   key: const ValueKey('filtro-estado-cita'),
                   initialValue: provider.statusFilter,

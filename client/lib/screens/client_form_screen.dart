@@ -176,7 +176,7 @@ class _ClientFormScreenState extends State<ClientFormScreen> {
         if (!didPop) _confirmExit();
       },
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: AppLayout.pagePadding(context),
         child: Align(
           alignment: Alignment.topLeft,
           child: ConstrainedBox(

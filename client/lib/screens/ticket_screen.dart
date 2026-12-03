@@ -71,7 +71,7 @@ class _TicketScreenState extends State<TicketScreen> {
   Widget build(BuildContext context) {
     final ticket = _ticket;
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

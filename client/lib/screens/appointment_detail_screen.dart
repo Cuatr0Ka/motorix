@@ -115,7 +115,7 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
     final appointment = _appointment;
 
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

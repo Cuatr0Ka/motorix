@@ -91,7 +91,7 @@ class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760, maxHeight: 720),
-          child: Padding(padding: const EdgeInsets.all(AppSpacing.xl), child: content),
+          child: Padding(padding: AppLayout.pagePadding(context), child: content),
         ),
       ),
     );

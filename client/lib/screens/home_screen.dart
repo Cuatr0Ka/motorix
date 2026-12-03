@@ -51,7 +51,7 @@ class HomeScreen extends StatelessWidget {
     final actions = _quickActionsFor(user.role);
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+      padding: AppLayout.pagePadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -128,7 +128,7 @@ class _FeaturedDashboardLink extends StatelessWidget {
         key: const ValueKey('acceso-panel-control'),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+          padding: AppLayout.pagePadding(context),
           child: Row(
             children: [
               Container(
@@ -179,7 +179,7 @@ class _QuickTile extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
+            padding: AppLayout.pagePadding(context),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
