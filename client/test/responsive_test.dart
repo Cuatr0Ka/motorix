@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motorix_client/main.dart';
+import 'package:motorix_client/models/dashboard.dart';
+import 'package:motorix_client/widgets/dashboard_charts.dart';
 
 import 'helpers/data.dart';
 import 'helpers/fake_api.dart';
@@ -110,6 +112,37 @@ void main() {
 
       final titulo = tester.getSize(find.descendant(of: find.byType(AppBar).evaluate().isEmpty ? find.byType(Scaffold).first : find.byType(AppBar), matching: find.text('Inicio')).first);
       expect(titulo.height, lessThan(40), reason: 'el título cabe en una sola línea');
+    });
+
+
+    testWidgets('test_la_leyenda_de_ordenes_por_estado_cabe_completa_en_la_tarjeta_angosta', (tester) async {
+      // Mismas condiciones del panel de control: ancho de celular y alto fijo de 340 px menos el encabezado.
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 300,
+                height: 340,
+                child: OrdersByStatusDonut(data: const [
+                  OrderStatusCount(status: 'RECIBIDO', total: 4),
+                  OrderStatusCount(status: 'DIAGNOSTICO', total: 3),
+                  OrderStatusCount(status: 'EN_REPARACION', total: 5),
+                  OrderStatusCount(status: 'ESPERANDO_REFACCION', total: 2),
+                  OrderStatusCount(status: 'TERMINADO', total: 6),
+                  OrderStatusCount(status: 'ENTREGADO', total: 30),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull, reason: 'sin desbordes en la tarjeta de órdenes por estado');
+      final tarjeta = tester.getRect(find.byType(OrdersByStatusDonut));
+      final entregado = tester.getRect(find.text('Entregado'));
+      expect(entregado.bottom, lessThanOrEqualTo(tarjeta.bottom), reason: 'el texto "Entregado" queda dentro de la tarjeta');
     });
 
     for (final width in [360.0, 390.0, 600.0]) {

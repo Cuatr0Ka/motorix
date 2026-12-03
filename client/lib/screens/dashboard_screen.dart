@@ -128,7 +128,8 @@ class _Content extends StatelessWidget {
         final donut = _Panel(
           title: 'Órdenes por estado',
           subtitle: 'Todas las órdenes del taller',
-          height: 340,
+          // En celular la leyenda va bajo la dona: la tarjeta crece en vez de recortar el texto.
+          height: AppLayout.isCompact(context) ? null : 340,
           child: OrdersByStatusDonut(data: dashboard.ordersByStatus),
         );
         final monthly = _Panel(

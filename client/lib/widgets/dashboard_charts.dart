@@ -132,6 +132,7 @@ class _OrdersByStatusDonutState extends State<OrdersByStatusDonut> {
     );
 
     final legend = Column(
+      mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         for (var i = 0; i < items.length; i++)
@@ -175,7 +176,15 @@ class _OrdersByStatusDonutState extends State<OrdersByStatusDonut> {
       builder: (context, constraints) {
         final stacked = constraints.maxWidth < 380;
         if (stacked) {
-          return Column(children: [SizedBox(height: 170, child: donut), const SizedBox(height: AppSpacing.md), legend]);
+          // Con alto fijo, la dona cede espacio para que quepa toda la leyenda dentro de la tarjeta.
+          final legendHeight = items.length * 34.0;
+          final donutHeight = constraints.maxHeight.isFinite
+              ? (constraints.maxHeight - legendHeight - AppSpacing.md).clamp(110.0, 170.0).toDouble()
+              : 170.0;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [SizedBox(height: donutHeight, child: donut), const SizedBox(height: AppSpacing.md), legend],
+          );
         }
         return Row(
           children: [
