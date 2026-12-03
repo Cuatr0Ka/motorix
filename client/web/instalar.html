@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9B4F55">
+  <meta name="robots" content="noindex">
+  <title>Instala Motorix</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100vh; background: #F5F2F1; color: #2B2325; font: 16px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 24px 16px 40px; }
+    main { width: 100%; max-width: 440px; }
+    header { background: #9B4F55; color: #fff; border-radius: 20px; padding: 28px 20px; text-align: center; }
+    header img { width: 84px; height: 84px; border-radius: 20px; background: #F5F2F1; padding: 8px; }
+    h1 { font-size: 28px; line-height: 1.15; margin-top: 14px; }
+    header p { margin-top: 6px; opacity: .92; }
+    .tarjeta { background: #fff; border: 1px solid #DDD5D4; border-radius: 16px; padding: 18px; margin-top: 16px; }
+    h2 { font-size: 17px; margin-bottom: 8px; }
+    ol { padding-left: 22px; } li + li { margin-top: 6px; }
+    .boton { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #9B4F55; color: #fff; font: inherit; font-weight: 600; font-size: 17px; text-align: center; text-decoration: none; padding: 14px; cursor: pointer; margin-top: 16px; }
+    .boton:focus-visible, a:focus-visible { outline: 3px solid #2B2325; outline-offset: 2px; }
+    .boton[hidden] { display: none; }
+    .secundario { background: transparent; color: #9B4F55; border: 1px solid #9B4F55; }
+    .estado { margin-top: 16px; border-radius: 12px; background: #E3EDE5; color: #1F4A2E; padding: 12px 14px; font-weight: 600; }
+    .estado[hidden] { display: none; }
+    .nota { font-size: 14px; color: #6B5D60; margin-top: 10px; }
+    kbd { font: inherit; font-weight: 600; background: #F5F2F1; border: 1px solid #DDD5D4; border-radius: 6px; padding: 0 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/Icon-192.png" alt="Logo de Motorix">
+      <h1>Instala Motorix</h1>
+      <p>Ten el sistema en tu pantalla de inicio, sin buscar el enlace.</p>
+    </header>
+
+    <p id="instalada" class="estado" hidden>Motorix ya está instalada en este dispositivo.</p>
+
+    <button id="instalar" class="boton" type="button" hidden>Instalar app</button>
+
+    <section id="android" class="tarjeta">
+      <h2>En Android (Chrome)</h2>
+      <ol>
+        <li>Toca el menú <kbd>⋮</kbd> de Chrome.</li>
+        <li>Elige <kbd>Instalar app</kbd> o <kbd>Agregar a la pantalla principal</kbd>.</li>
+        <li>Confirma, y abre Motorix desde su ícono.</li>
+      </ol>
+    </section>
+
+    <section id="iphone" class="tarjeta">
+      <h2>En iPhone (Safari)</h2>
+      <ol>
+        <li>Abre esta página en <strong>Safari</strong>.</li>
+        <li>Toca <kbd>Compartir</kbd> (el cuadro con la flecha hacia arriba).</li>
+        <li>Elige <kbd>Agregar a inicio</kbd> y confirma.</li>
+      </ol>
+    </section>
+
+    <a class="boton secundario" href="/">Abrir Motorix sin instalar</a>
+    <p class="nota">La primera vez puede tardar hasta un minuto en abrir, porque el servicio se despierta.</p>
+  </main>
+  <script src="instalar.js" defer></script>
+</body>
+</html>
