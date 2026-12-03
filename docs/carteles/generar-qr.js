@@ -3,7 +3,7 @@
 
    Uso (desde esta carpeta, una sola vez: npm i qrcode):
      node generar-qr.js <URL de "Prueba el sistema"> <URL de "Conoce el proyecto">
-   Si no se pasan URL, se usan las de producción de Motorix y el reporte público de Notion. */
+   Si no se pasan URL, se usan las de producción de Motorix y el enlace corto (is.gd) al reporte público de Notion. */
 const QR = require('qrcode');
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +14,7 @@ const LINEA = '#DDD5D4';
 const img = path.join(__dirname, 'img');
 
 const urlSistema = process.argv[2] || 'https://motorix-58i3.onrender.com/instalar.html';
-const urlProyecto = process.argv[3] || 'https://veil-behavior-c43.notion.site/0441eb9b982d83f8934e013e6eb2a665';
+const urlProyecto = process.argv[3] || 'https://is.gd/motorix_taller';
 
 // El logo va dentro del QR: se incrusta en base64 porque un SVG usado como <img> no carga archivos externos.
 const logo = fs.readFileSync(path.join(__dirname, '..', '..', 'client', 'web', 'icons', 'Icon-192.png')).toString('base64');
