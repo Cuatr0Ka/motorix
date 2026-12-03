@@ -21,31 +21,10 @@ const Ficha: React.FC<{ delay: number; rotulo: string; children: React.ReactNode
   );
 };
 
-/** Siete barras de sprint que crecen una tras otra. */
-const Sprints: React.FC<{ delay: number }> = ({ delay }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return (
-    <div style={{ position: "absolute", inset: 0, padding: "34px 36px", display: "flex", flexDirection: "column", justifyContent: "space-between", background: theme.colors.fondo }}>
-      {Array.from({ length: 7 }).map((_, i) => {
-        const p = spring({ frame: frame - delay - 6 - i * 4, fps, config: theme.spring.snappy });
-        return (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 52, fontSize: 26, fontWeight: 600, color: theme.colors.tinta }}>S{i + 1}</div>
-            <div style={{ flex: 1, height: 26, borderRadius: 13, background: theme.colors.linea }}>
-              <div style={{ width: `${p * 100}%`, height: "100%", borderRadius: 13, background: theme.colors.vino }} />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
-const Captura: React.FC<{ archivo: string; delay: number; base: number; origen: string }> = ({ archivo, delay, base, origen }) => {
+const Captura: React.FC<{ archivo: string; delay: number; base: number; origen: string; pos?: string }> = ({ archivo, delay, base, origen, pos = "center" }) => {
   const frame = useCurrentFrame();
   const z = interpolate(frame, [delay, delay + 120], [base, base * 1.07], { easing: theme.ease.inOut, ...clamp });
-  return <Img src={staticFile(archivo)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})`, transformOrigin: origen }} />;
+  return <Img src={staticFile(archivo)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${z})`, transformOrigin: origen }} />;
 };
 
 // Tiempos (cuadros) de la escena de 10 s: primero el stack y después las pruebas de cómo se construyó.
@@ -81,7 +60,7 @@ export const Construccion: React.FC = () => {
           </div>
         ) : (
           <div style={{ marginTop: 100, display: "flex", gap: 60, alignItems: "flex-start" }}>
-            <Ficha delay={INICIO_PRUEBAS + 4} rotulo="7 sprints entregados"><Sprints delay={INICIO_PRUEBAS + 4} /></Ficha>
+            <Ficha delay={INICIO_PRUEBAS + 4} rotulo="Cronograma en Jira"><Captura archivo="img/jira.png" delay={INICIO_PRUEBAS + 4} base={1.0} origen="0% 30%" pos="0% 30%" /></Ficha>
             <Ficha delay={INICIO_PRUEBAS + 50} rotulo="Reporte en Notion"><Captura archivo="img/notion.png" delay={INICIO_PRUEBAS + 50} base={1.18} origen="50% 0%" /></Ficha>
             <Ficha delay={INICIO_PRUEBAS + 96} rotulo="Código en GitHub"><Captura archivo="img/repo.png" delay={INICIO_PRUEBAS + 96} base={1.55} origen="72% 42%" /></Ficha>
           </div>

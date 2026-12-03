@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Entrance, SceneFrame, WordReveal } from "../components/Fx";
 import { Captura, Cursor, MarcoNavegador, MarcoTelefono } from "../components/Pantalla";
 import { theme } from "../theme";
@@ -39,26 +39,20 @@ const Subtitulo: React.FC<{ texto: string; dur: number }> = ({ texto, dur }) => 
   );
 };
 
+/** Ventana de Excel con el reporte de ingresos real descargado del sistema. */
 const FichaExcel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - 50, fps, config: theme.spring.bouncy });
-  const baja = interpolate(frame, [50, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div
       style={{
-        position: "absolute", left: 300, bottom: 196, display: "flex", alignItems: "center", gap: 20, background: theme.colors.blanco, borderRadius: 24,
-        padding: "16px 30px 16px 20px", border: `2px solid ${theme.colors.linea}`, boxShadow: "0 30px 60px -18px rgba(43,35,37,0.5)",
-        opacity: Math.min(1, p), transform: `translateY(${interpolate(p, [0, 1], [60, 0])}px) scale(${interpolate(p, [0, 1], [0.8, 1])})`,
+        position: "absolute", left: 250, bottom: 168, width: 700, borderRadius: 18, overflow: "hidden", background: theme.colors.blanco,
+        border: `2px solid ${theme.colors.linea}`, boxShadow: "0 36px 70px -18px rgba(43,35,37,0.6)",
+        opacity: Math.min(1, p), transform: `translateY(${interpolate(p, [0, 1], [70, 0]) + Math.sin(frame / 30) * 3}px) scale(${interpolate(p, [0, 1], [0.82, 1])}) rotate(${interpolate(p, [0, 1], [-4, 0])}deg)`,
       }}
     >
-      <div style={{ width: 70, height: 70, borderRadius: 16, background: "#1D7A46", color: "#fff", fontWeight: 700, fontSize: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>X</div>
-      <div>
-        <div style={{ fontSize: 40, fontWeight: 600, color: theme.colors.tinta }}>ingresos.xlsx</div>
-        <div style={{ marginTop: 8, height: 10, width: 260, borderRadius: 5, background: theme.colors.linea, overflow: "hidden" }}>
-          <div style={{ width: `${baja * 100}%`, height: "100%", background: "#1D7A46" }} />
-        </div>
-      </div>
+      <Img src={staticFile("img/excel.png")} style={{ width: "100%", display: "block" }} />
     </div>
   );
 };
