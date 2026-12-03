@@ -5,6 +5,7 @@ import 'package:motorix_client/models/dashboard.dart';
 import 'package:motorix_client/widgets/dashboard_charts.dart';
 
 import 'helpers/data.dart';
+import 'dashboard_test.dart' show dashboardHandler, dashboardJson;
 import 'helpers/fake_api.dart';
 import 'users_screens_test.dart' show usersHandler;
 
@@ -144,6 +145,28 @@ void main() {
       final entregado = tester.getRect(find.text('Entregado'));
       expect(entregado.bottom, lessThanOrEqualTo(tarjeta.bottom), reason: 'el texto "Entregado" queda dentro de la tarjeta');
     });
+
+    for (final width in [360.0, 390.0, 430.0]) {
+      testWidgets('test_en_el_panel_de_control_la_tarjeta_de_ordenes_por_estado_muestra_toda_su_leyenda_a_${width.toInt()}_px', (tester) async {
+        useDesktopWindow(tester, width: width, height: 780);
+        final api = FakeApi(role: 'ADMIN', handler: dashboardHandler(() => dashboardJson()));
+        await pumpAppSignedIn(tester, api);
+        await tester.tap(find.byTooltip('Abrir el menú'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.descendant(of: find.byType(NavigationRail), matching: find.text('Panel de control')));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('Entregado'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: 'sin desbordes en el panel de control');
+
+        // La tarjeta debe medir lo suficiente para contener la dona y las seis filas de la leyenda.
+        final tarjeta = tester.getRect(find.ancestor(of: find.text('Órdenes por estado'), matching: find.byType(Container)).first);
+        final entregado = tester.getRect(find.text('Entregado'));
+        expect(tarjeta.height, greaterThan(300), reason: 'la tarjeta no queda recortada a un pedazo');
+        expect(entregado.bottom, lessThanOrEqualTo(tarjeta.bottom), reason: '"Entregado" queda dentro de la tarjeta');
+      });
+    }
 
     for (final width in [360.0, 390.0, 600.0]) {
       testWidgets('test_las_secciones_se_muestran_sin_desbordes_con_celular_de_${width.toInt()}_px', (tester) async {
