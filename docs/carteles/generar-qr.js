@@ -14,7 +14,7 @@ const LINEA = '#DDD5D4';
 const img = path.join(__dirname, 'img');
 
 const urlSistema = process.argv[2] || 'https://motorix-58i3.onrender.com/instalar.html';
-const urlProyecto = process.argv[3] || 'https://veil-behavior-c43.notion.site/Reporte-final-y-seguimiento-continuo-de-proyecto-IA-0441eb9b982d83f8934e013e6eb2a665';
+const urlProyecto = process.argv[3] || 'https://veil-behavior-c43.notion.site/0441eb9b982d83f8934e013e6eb2a665';
 
 // El logo va dentro del QR: se incrusta en base64 porque un SVG usado como <img> no carga archivos externos.
 const logo = fs.readFileSync(path.join(__dirname, '..', '..', 'client', 'web', 'icons', 'Icon-192.png')).toString('base64');
