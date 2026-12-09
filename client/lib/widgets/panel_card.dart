@@ -24,7 +24,13 @@ class PanelCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium)), ?trailing]),
+          // Wrap: si el botón es largo (celular), pasa debajo del título en lugar de partirlo en sílabas.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: AppSpacing.xs,
+            children: [Text(title, style: Theme.of(context).textTheme.titleMedium), ?trailing],
+          ),
           const SizedBox(height: AppSpacing.md),
           child,
         ],
