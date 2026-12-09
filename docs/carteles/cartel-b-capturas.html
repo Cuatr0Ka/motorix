@@ -11,6 +11,8 @@
 .pantallas{position:relative;height:122mm;flex:none}
 .nav{position:absolute;background:#fff;border:.5mm solid #CFC5C3;border-radius:3mm;box-shadow:0 2mm 6mm rgba(43,35,37,.25);overflow:hidden}
 .nav::before{content:"";display:block;height:6mm;background:#2B2325;border-bottom:.4mm solid #000}
+/* Tres puntos de ventana al estilo macOS (cerrar, minimizar, ampliar) sobre la barra oscura */
+.nav::after{content:"";position:absolute;left:3mm;top:1.5mm;width:3mm;height:3mm;border-radius:50%;background:#FF5F57;box-shadow:5mm 0 #FEBC2E,10mm 0 #28C840}
 .nav img{display:block;width:100%}
 .n1{left:0;top:0;width:156mm;z-index:2}.n2{right:0;top:12mm;width:120mm;z-index:1}.n3{right:22mm;top:60mm;width:118mm;z-index:3}
 .cifras{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#2B2325;color:#fff;border-radius:6mm;padding:4mm 0}
