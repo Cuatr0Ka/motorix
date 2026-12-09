@@ -164,16 +164,15 @@ class _HistoryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // Wrap: en celular la fecha, el folio, el kilometraje y el estado no caben en una fila y pasan a la línea siguiente.
+          Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(formatDate(entry.serviceDate), style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(width: AppSpacing.md),
               Text(entry.folio, style: textTheme.bodySmall),
-              if (entry.mileage != null) ...[
-                const SizedBox(width: AppSpacing.md),
-                Text(formatMileage(entry.mileage!), style: textTheme.bodySmall),
-              ],
-              const Spacer(),
+              if (entry.mileage != null) Text(formatMileage(entry.mileage!), style: textTheme.bodySmall),
               StatusChip.order(status),
             ],
           ),

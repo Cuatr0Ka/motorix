@@ -516,6 +516,7 @@ class _ChargeDialogState extends State<_ChargeDialog> {
     final theme = Theme.of(context);
     final usesReference = _selected != PaymentMethod.mercadoPago;
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: const Text('Cobrar la orden'),
       content: SizedBox(
         width: 460,

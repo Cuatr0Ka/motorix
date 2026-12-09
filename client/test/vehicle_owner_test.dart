@@ -97,7 +97,7 @@ void main() {
       expect(find.text('Detalle del vehículo'), findsOneWidget);
       expect(find.text('Propietario'), findsOneWidget);
       expect(find.text('Ana Morales'), findsWidgets);
-      expect(find.text('51200 km'), findsOneWidget);
+      expect(find.text('51,200 km'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('ver-propietario')));
       await tester.pumpAndSettle();

@@ -108,7 +108,12 @@ class _AddPartDialogState extends State<AddPartDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Alto de la lista: 220 px en pantalla grande; en celular, con el teclado abierto, se encoge para que el diálogo no desborde.
+    final available = MediaQuery.sizeOf(context).height - MediaQuery.viewInsetsOf(context).bottom;
+    final listHeight = (available - 380).clamp(96.0, 220.0);
     return AlertDialog(
+      // Con scroll: si el teclado deja poco espacio, el contenido se desplaza en lugar de quedar tapado.
+      scrollable: true,
       title: const Text('Agregar refacción'),
       content: SizedBox(
         width: 520,
@@ -131,7 +136,7 @@ class _AddPartDialogState extends State<AddPartDialog> {
               ),
               const SizedBox(height: AppSpacing.md),
               SizedBox(
-                height: 220,
+                height: listHeight,
                 child: _loading
                     ? const Center(child: CircularProgressIndicator(strokeWidth: 2.5))
                     : _listError != null

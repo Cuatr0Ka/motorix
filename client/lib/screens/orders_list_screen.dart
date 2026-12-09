@@ -169,6 +169,19 @@ class _Body extends StatelessWidget {
             );
     }
 
+    // En celular una tabla de 7 columnas obliga a desplazarse de lado: cada orden se muestra como tarjeta.
+    if (AppLayout.isCompact(context)) {
+      return AnimatedOpacity(
+        duration: AppDurations.state,
+        opacity: provider.status == LoadStatus.loading ? 0.6 : 1,
+        child: ListView.separated(
+          itemCount: result.items.length,
+          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+          itemBuilder: (context, index) => _OrderCard(order: result.items[index], onOpen: onOpen),
+        ),
+      );
+    }
+
     return AnimatedOpacity(
       duration: AppDurations.state,
       opacity: provider.status == LoadStatus.loading ? 0.6 : 1,
@@ -199,6 +212,55 @@ class _Body extends StatelessWidget {
               ],
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Tarjeta de una orden para celular: folio y estado arriba, placa y cliente después, mecánico y fecha al pie.
+class _OrderCard extends StatelessWidget {
+  const _OrderCard({required this.order, required this.onOpen});
+
+  final ServiceOrder order;
+  final ValueChanged<ServiceOrder> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.panel),
+      child: InkWell(
+        key: ValueKey('orden-${order.id}'),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
+        onTap: () => onOpen(order),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadius.panel),
+            border: Border.all(color: AppColors.outline),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(order.folio, style: theme.textTheme.titleMedium)),
+                  StatusChip.order(order.status),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(order.vehicle.label, style: theme.textTheme.bodyLarge),
+              const SizedBox(height: AppSpacing.xs),
+              Text(order.client.name, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                '${order.mechanic?.name ?? 'Sin asignar'} · ${formatDate(order.createdAt)}',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

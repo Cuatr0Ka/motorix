@@ -539,17 +539,35 @@ class OrderSections extends StatelessWidget {
         SectionCard(
           title: 'Historial de estados',
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final change in order.statusHistory)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 150, child: Text(formatDateTime(change.changedAt), style: theme.textTheme.bodySmall)),
-                      StatusChip.order(change.toStatus),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(child: Text(change.changedBy, style: theme.textTheme.bodySmall)),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      // En celular no cabe todo en una fila: fecha, estado y autor fluyen en varias líneas.
+                      if (box.maxWidth < 520) {
+                        return Wrap(
+                          spacing: AppSpacing.md,
+                          runSpacing: AppSpacing.xs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(formatDateTime(change.changedAt), style: theme.textTheme.bodySmall),
+                            StatusChip.order(change.toStatus),
+                            Text(change.changedBy, style: theme.textTheme.bodySmall),
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          SizedBox(width: 150, child: Text(formatDateTime(change.changedAt), style: theme.textTheme.bodySmall)),
+                          StatusChip.order(change.toStatus),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(child: Text(change.changedBy, style: theme.textTheme.bodySmall)),
+                        ],
+                      );
+                    },
                   ),
                 ),
             ],
@@ -585,16 +603,25 @@ class _Lines extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Row(
               children: [
-                Expanded(child: Text(line.description)),
-                if (line.serviceTypeName != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: AppSpacing.sm),
-                    child: Chip(
-                      key: ValueKey('tipo-servicio-${line.id}'),
-                      label: Text(line.serviceTypeName!),
-                      visualDensity: VisualDensity.compact,
-                    ),
+                // La descripción y el tipo de servicio comparten la columna flexible: en celular el chip
+                // pasa debajo del texto en lugar de aplastarlo.
+                Expanded(
+                  child: Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(line.description),
+                      if (line.serviceTypeName != null)
+                        Chip(
+                          key: ValueKey('tipo-servicio-${line.id}'),
+                          label: Text(line.serviceTypeName!),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                    ],
                   ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
                 Text(formatMoney(line.amount)),
                 if (editing != null) ...[
                   IconButton(
@@ -692,6 +719,7 @@ class _TextEditDialogState extends State<_TextEditDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: Text(widget.title),
       content: SizedBox(
         width: 520,
@@ -775,6 +803,7 @@ class _LineDialogState extends State<_LineDialog> {
     final isService = widget.kind == OrderLineKind.services;
     final noun = isService ? 'servicio' : 'mano de obra';
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: Text(widget.existing == null ? 'Agregar $noun' : 'Editar $noun'),
       content: SizedBox(
         width: 460,

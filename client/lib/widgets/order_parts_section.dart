@@ -217,6 +217,7 @@ class _QuantityDialogState extends State<_QuantityDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: Text('Corregir cantidad · ${widget.line.name}'),
       content: SizedBox(
         width: 400,

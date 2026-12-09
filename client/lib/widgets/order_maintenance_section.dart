@@ -201,6 +201,7 @@ class _ServiceMileageDialogState extends State<_ServiceMileageDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: const Text('Kilometraje del servicio'),
       content: SizedBox(
         width: 380,

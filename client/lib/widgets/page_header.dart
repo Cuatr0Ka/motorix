@@ -18,7 +18,7 @@ class PageHeader extends StatelessWidget {
     Widget titleBlock({required bool narrow}) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: theme.textTheme.headlineMedium, overflow: TextOverflow.ellipsis),
+            Text(title, style: theme.textTheme.headlineMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
             if (subtitle != null && !narrow) Text(subtitle!, style: theme.textTheme.bodySmall),
           ],
         );

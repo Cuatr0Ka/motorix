@@ -119,6 +119,7 @@ class _MaintenanceDialogState extends State<MaintenanceDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true, // con el teclado abierto el contenido se desplaza en lugar de quedar tapado
       title: Text(widget.existing == null ? 'Programar próximo mantenimiento' : 'Editar mantenimiento'),
       content: SizedBox(
         width: 460,

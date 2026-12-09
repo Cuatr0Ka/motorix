@@ -5,6 +5,7 @@ import '../models/vehicle.dart';
 import '../providers/session_provider.dart';
 import '../services/api_client.dart';
 import '../services/vehicles_service.dart';
+import '../utils/formatters.dart';
 import '../utils/tokens.dart';
 import '../widgets/page_header.dart';
 import '../widgets/state_views.dart';
@@ -117,7 +118,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
                                   const Divider(),
                                   DetailRow(
                                     label: 'Kilometraje actual',
-                                    value: vehicle.currentMileage == null ? null : '${vehicle.currentMileage} km',
+                                    value: vehicle.currentMileage == null ? null : formatMileage(vehicle.currentMileage!),
                                   ),
                                 ]),
                                 const SizedBox(height: AppSpacing.xl),
