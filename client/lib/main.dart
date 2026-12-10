@@ -62,6 +62,7 @@ import 'services/reports_service.dart';
 import 'utils/file_saver.dart';
 import 'utils/file_saver_default.dart';
 import 'services/service_types_service.dart';
+import 'services/session_storage.dart';
 import 'services/settings_service.dart';
 import 'services/terms_service.dart';
 import 'services/tickets_service.dart';
@@ -75,7 +76,7 @@ import 'widgets/app_shell.dart';
 import 'widgets/inactivity_guard.dart';
 
 void main() {
-  runApp(MotorixApp(apiClient: ApiClient()));
+  runApp(MotorixApp(apiClient: ApiClient(), sessionStorage: PreferencesSessionStorage()));
 }
 
 /// Raíz de la aplicación. Recibe el cliente HTTP para poder simularlo en las pruebas.
@@ -87,9 +88,13 @@ class MotorixApp extends StatelessWidget {
     this.linkOpener = const SystemLinkOpener(),
     this.ticketPrinter = const SystemTicketPrinter(),
     this.fileSaver,
+    this.sessionStorage,
   });
 
   final ApiClient apiClient;
+
+  /// Dónde se guarda la sesión para sobrevivir a una recarga de la página. Sin él (pruebas) la sesión vive solo en memoria.
+  final SessionStorage? sessionStorage;
 
   /// Abre enlaces en el navegador (se sustituye en las pruebas).
   final LinkOpener linkOpener;
@@ -114,7 +119,9 @@ class MotorixApp extends StatelessWidget {
         Provider<AuditService>(create: (_) => AuditService(apiClient)),
         ChangeNotifierProvider(create: (context) => AuditProvider(context.read<AuditService>())),
         Provider<TermsService>(create: (_) => TermsService(apiClient)),
-        ChangeNotifierProvider(create: (context) => SessionProvider(apiClient, authService, context.read<TermsService>())),
+        ChangeNotifierProvider(
+          create: (context) => SessionProvider(apiClient, authService, context.read<TermsService>(), sessionStorage)..restore(),
+        ),
         ChangeNotifierProvider(create: (context) => TermsProvider(context.read<TermsService>())),
         ChangeNotifierProvider(create: (_) => SidebarProvider()),
         ChangeNotifierProvider(create: (_) => NavigationProvider()),
@@ -168,6 +175,14 @@ class _AuthGate extends StatelessWidget {
   Widget build(BuildContext context) {
     final signedIn = context.select<SessionProvider, bool>((s) => s.isSignedIn);
     final termsPending = context.select<SessionProvider, bool>((s) => s.termsPending);
+    final restoring = context.select<SessionProvider, bool>((s) => s.isRestoring);
+    // Al recargar la página se recupera la sesión guardada: mientras tanto se muestra una espera, no el acceso.
+    if (restoring) {
+      return const Scaffold(
+        key: ValueKey('recuperando-sesion'),
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
     // Respeta la preferencia del sistema de reducir el movimiento.
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return AnimatedSwitcher(

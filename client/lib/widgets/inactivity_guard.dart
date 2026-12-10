@@ -38,7 +38,7 @@ class _InactivityGuardState extends State<InactivityGuard> {
   @override
   void initState() {
     super.initState();
-    _restart();
+    _restart(idle: context.read<SessionProvider>().idleSoFar);
     _blockPing();
     HardwareKeyboard.instance.addHandler(_onKey);
   }
@@ -64,17 +64,21 @@ class _InactivityGuardState extends State<InactivityGuard> {
     _pingTimer = Timer(widget.pingEvery, () => _pingBlocked = false);
   }
 
-  void _restart() {
+  /// Reinicia la cuenta de inactividad. [idle] es el tiempo ya transcurrido sin actividad: al recargar la página la
+  /// sesión recuperada conserva lo que ya llevaba, en lugar de empezar otra vez desde cero.
+  void _restart({Duration idle = Duration.zero}) {
     _warnTimer?.cancel();
     _logoutTimer?.cancel();
-    _warnTimer = Timer(widget.warnAfter, _showWarning);
-    _logoutTimer = Timer(widget.logoutAfter, _expire);
+    Duration left(Duration total) => total > idle ? total - idle : Duration.zero;
+    _warnTimer = Timer(left(widget.warnAfter), _showWarning);
+    _logoutTimer = Timer(left(widget.logoutAfter), _expire);
   }
 
   /// Actividad de la persona: reinicia los temporizadores (salvo mientras el aviso está abierto: ahí hay que pulsar el botón).
   void _activity() {
     if (_warningOpen || !mounted) return;
     _restart();
+    context.read<SessionProvider>().recordActivity();
     if (!_pingBlocked) {
       _blockPing();
       context.read<SessionProvider>().refreshProfile();
@@ -103,6 +107,7 @@ class _InactivityGuardState extends State<InactivityGuard> {
     // «Seguir conectado»: se reinicia el temporizador y se avisa al servidor.
     _restart();
     _blockPing();
+    context.read<SessionProvider>().recordActivity();
     context.read<SessionProvider>().refreshProfile();
   }
 

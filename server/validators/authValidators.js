@@ -12,3 +12,8 @@ export const loginSchema = z.object({
     .min(1, 'Escribe tu contraseña.')
     .max(200, 'La contraseña es demasiado larga.'),
 });
+
+/** Acceso de visita: solo se elige uno de los dos roles de demostración. */
+export const demoSchema = z.object({
+  role: z.enum(['RECEPTIONIST', 'MECHANIC'], { message: 'Elige recepción o mecánico.' }),
+});

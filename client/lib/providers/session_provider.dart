@@ -1,16 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../models/terms.dart';
 import '../models/user.dart';
 import '../services/api_client.dart';
 import '../services/auth_service.dart';
+import '../services/session_storage.dart';
 import '../services/terms_service.dart';
 
 enum SessionStatus { signedOut, signingIn, signedIn }
 
-/// Estado de la sesión. El token vive solo en memoria: al cerrar la aplicación se vuelve a iniciar sesión.
+/// Estado de la sesión. Con [storage] el token se guarda en el dispositivo y [restore] lo recupera al recargar la página,
+/// siempre que no hayan pasado más de [inactivityLimit] sin actividad; sin [storage] (pruebas) el token vive solo en memoria.
 class SessionProvider extends ChangeNotifier {
-  SessionProvider(this._api, this._auth, [this._terms]) {
+  SessionProvider(
+    this._api,
+    this._auth, [
+    this._terms,
+    this._storage,
+    this.inactivityLimit = const Duration(minutes: 30),
+    DateTime Function()? clock,
+  ]) : _now = clock ?? DateTime.now {
     _api.onSessionExpired = _handleExpired;
     _api.onTermsRequired = _handleTermsRequired;
     _api.onSessionInactive = logoutInactive;
@@ -19,6 +30,29 @@ class SessionProvider extends ChangeNotifier {
   final ApiClient _api;
   final AuthService _auth;
   final TermsService? _terms;
+  final SessionStorage? _storage;
+  final DateTime Function() _now;
+
+  /// Tiempo sin actividad tras el cual la sesión guardada ya no se recupera.
+  final Duration inactivityLimit;
+
+  /// Mínimo entre dos escrituras de la hora de actividad en el almacenamiento.
+  static const _activityWriteEvery = Duration(seconds: 15);
+
+  bool _restoring = false;
+  DateTime? _lastActivity;
+  DateTime? _lastActivityWrite;
+
+  /// Se está recuperando la sesión guardada: se muestra una espera en lugar del acceso.
+  bool get isRestoring => _restoring;
+
+  /// Cuánto lleva la persona sin actividad (cero tras iniciar sesión).
+  Duration get idleSoFar {
+    final last = _lastActivity;
+    if (last == null) return Duration.zero;
+    final idle = _now().difference(last);
+    return idle.isNegative ? Duration.zero : idle;
+  }
 
   SessionStatus _status = SessionStatus.signedOut;
   AppUser? _user;
@@ -48,16 +82,79 @@ class SessionProvider extends ChangeNotifier {
   /// Aviso informativo en la pantalla de acceso (por ejemplo, sesión vencida).
   String? get notice => _notice;
 
-  Future<bool> login(String identifier, String password) async {
+  /// Recupera la sesión guardada al abrir la aplicación o recargar la página. Si pasaron más de [inactivityLimit] sin
+  /// actividad, o el servidor ya no la acepta, se descarta y se muestra el acceso con un aviso.
+  Future<void> restore() async {
+    final storage = _storage;
+    if (storage == null) return;
+    _restoring = true;
+    try {
+      final stored = await storage.read();
+      if (stored == null) return;
+      final idle = _now().difference(stored.lastActivity);
+      if (idle > inactivityLimit) {
+        await storage.clear();
+        _notice = 'Tu sesión se cerró por inactividad. Inicia sesión de nuevo.';
+        return;
+      }
+      _api.token = stored.token;
+      try {
+        _user = await _auth.me();
+        await _checkTerms();
+        _lastActivity = stored.lastActivity;
+        _lastActivityWrite = stored.lastActivity;
+        _status = SessionStatus.signedIn;
+      } on ApiException catch (e) {
+        _api.token = null;
+        _user = null;
+        // Sin conexión (status 0) se conserva lo guardado para reintentar al recargar; con cualquier otro error se descarta.
+        if (e.status != 0) {
+          await storage.clear();
+          _notice = e.code == 'SESSION_INACTIVE'
+              ? 'Tu sesión se cerró por inactividad. Inicia sesión de nuevo.'
+              : 'Tu sesión expiró. Inicia sesión de nuevo.';
+        }
+      } catch (_) {
+        _api.token = null;
+        _user = null;
+      }
+    } finally {
+      _restoring = false;
+      notifyListeners();
+    }
+  }
+
+  /// Registra actividad de la persona: actualiza la hora guardada (como máximo cada 15 segundos).
+  void recordActivity() {
+    if (!isSignedIn) return;
+    final now = _now();
+    _lastActivity = now;
+    final storage = _storage;
+    final lastWrite = _lastActivityWrite;
+    if (storage == null || (lastWrite != null && now.difference(lastWrite) < _activityWriteEvery)) return;
+    _lastActivityWrite = now;
+    unawaited(storage.touch(now));
+  }
+
+  Future<bool> login(String identifier, String password) => _start(() => _auth.login(identifier, password));
+
+  /// Entra como usuario de visita (rol «RECEPTIONIST» o «MECHANIC») sin escribir contraseña.
+  Future<bool> loginAsVisitor(String role) => _start(() => _auth.demo(role));
+
+  Future<bool> _start(Future<LoginResult> Function() request) async {
     _status = SessionStatus.signingIn;
     _error = null;
     _notice = null;
     notifyListeners();
     try {
-      final result = await _auth.login(identifier, password);
+      final result = await request();
       _api.token = result.token;
       _user = result.user;
       await _checkTerms();
+      _lastActivity = _now();
+      _lastActivityWrite = _lastActivity;
+      final storage = _storage;
+      if (storage != null) unawaited(storage.save(result.token, _lastActivity!));
       _status = SessionStatus.signedIn;
       notifyListeners();
       return true;
@@ -170,6 +267,10 @@ class SessionProvider extends ChangeNotifier {
   }
 
   void _clear() {
+    final storage = _storage;
+    if (storage != null) unawaited(storage.clear());
+    _lastActivity = null;
+    _lastActivityWrite = null;
     _api.token = null;
     _user = null;
     _error = null;

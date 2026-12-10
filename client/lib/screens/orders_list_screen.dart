@@ -8,6 +8,7 @@ import '../utils/formatters.dart';
 import '../utils/status_labels.dart';
 import '../utils/tokens.dart';
 import '../widgets/app_data_table.dart';
+import '../widgets/auto_refresh.dart';
 import '../widgets/mechanic_selector.dart';
 import '../widgets/page_header.dart';
 import '../widgets/state_views.dart';
@@ -60,6 +61,14 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<OrdersProvider>();
 
+    // La lista se actualiza sola: los cambios de estado de otras personas aparecen sin recargar.
+    return AutoRefresh(
+      onTick: () => context.read<OrdersProvider>().refreshQuietly(),
+      child: _buildPage(context, provider),
+    );
+  }
+
+  Widget _buildPage(BuildContext context, OrdersProvider provider) {
     return Padding(
       padding: AppLayout.pagePadding(context),
       child: Column(

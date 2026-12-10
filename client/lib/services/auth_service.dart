@@ -27,6 +27,16 @@ class AuthService {
     );
   }
 
+  /// Acceso de visita (botón «Probar sin cuenta»): el servidor entrega la sesión de un usuario de demostración.
+  Future<LoginResult> demo(String role) async {
+    final response = await _api.post('/auth/demo', body: {'role': role});
+    final data = response.map;
+    return LoginResult(
+      token: '${data['token']}',
+      user: AppUser.fromJson(Map<String, dynamic>.from(data['user'] as Map)),
+    );
+  }
+
   Future<AppUser> me() async {
     final response = await _api.get('/auth/me');
     return AppUser.fromJson(response.map);

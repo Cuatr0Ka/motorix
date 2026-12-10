@@ -55,4 +55,21 @@ abstract class PagedListProvider<T> extends ChangeNotifier {
   }
 
   Future<void> reload() => load();
+
+  /// Vuelve a consultar la página actual sin mostrar el estado de carga (actualización automática en segundo plano).
+  /// Un error de red se ignora y se conserva lo que ya se mostraba.
+  Future<void> refreshQuietly() async {
+    if (_status == LoadStatus.loading) return;
+    final id = ++_requestId;
+    try {
+      final result = await fetch(search: _search, page: _page);
+      if (id != _requestId) return;
+      _result = result;
+      _status = LoadStatus.ready;
+      _error = null;
+      notifyListeners();
+    } catch (_) {
+      // Se conserva el resultado anterior; la siguiente actualización lo intentará de nuevo.
+    }
+  }
 }

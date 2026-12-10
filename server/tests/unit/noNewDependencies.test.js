@@ -6,7 +6,8 @@ import { describe, expect, it } from '@jest/globals';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 // Línea base de dependencias (antes del Sprint 7) y la única dependencia nueva aprobada por la persona responsable el
-// 2026-11-21: `exceljs`, para exportar los reportes a Excel con el diseño de Motorix.
+// 2026-11-21: `exceljs`, para exportar los reportes a Excel con el diseño de Motorix. En el cliente, la persona responsable
+// aprobó el 2026-12-09 `shared_preferences`, para conservar la sesión al recargar la página (con vencimiento por inactividad).
 const SERVIDOR = ['bcryptjs', 'cors', 'dotenv', 'express', 'helmet', 'jsonwebtoken', 'mysql2', 'zod'];
 const SERVIDOR_NUEVAS = ['exceljs'];
 const SERVIDOR_DEV = ['cross-env', 'jest', 'supertest'];
@@ -31,7 +32,7 @@ describe('dependencias del proyecto (FR-032)', () => {
   });
 
   it('test_el_cliente_no_agrega_dependencias_respecto_de_la_linea_base', () => {
-    const base = ['cupertino_icons', 'data_table_2', 'fl_chart', 'google_fonts', 'http', 'pdf', 'printing', 'provider', 'url_launcher'];
+    const base = ['cupertino_icons', 'data_table_2', 'fl_chart', 'google_fonts', 'http', 'pdf', 'printing', 'provider', 'shared_preferences', 'url_launcher'];
     const actuales = leerDependenciasDart('dependencies');
     expect(actuales.sort()).toEqual(base.sort());
   });

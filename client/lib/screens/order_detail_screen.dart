@@ -14,6 +14,7 @@ import '../services/tickets_service.dart';
 import '../utils/formatters.dart';
 import '../utils/status_labels.dart';
 import '../utils/tokens.dart';
+import '../widgets/auto_refresh.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/mechanic_selector.dart';
 import '../widgets/order_billing_section.dart';
@@ -43,7 +44,13 @@ class OrderDetailScreen extends StatelessWidget {
         paymentsService: context.read<PaymentsService>(),
         ticketsService: context.read<TicketsService>(),
       )..load(),
-      child: const _OrderDetailView(),
+      // La orden se actualiza sola cada pocos segundos: la recepción ve el cambio del mecánico sin recargar.
+      child: Builder(
+        builder: (context) => AutoRefresh(
+          onTick: () => context.read<OrderDetailProvider>().refreshQuietly(),
+          child: const _OrderDetailView(),
+        ),
+      ),
     );
   }
 }

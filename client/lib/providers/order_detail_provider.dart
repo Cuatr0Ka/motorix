@@ -50,6 +50,21 @@ class OrderDetailProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Vuelve a consultar la orden sin mostrar carga (actualización automática: por ejemplo, la recepción ve que el
+  /// mecánico terminó la orden). No hace nada si hay una acción o una carga en curso; un error se ignora.
+  Future<void> refreshQuietly() async {
+    if (_busy || _loading || _order == null) return;
+    try {
+      final fresh = await service.get(orderId);
+      if (_busy) return;
+      _order = fresh;
+      _error = null;
+      notifyListeners();
+    } catch (_) {
+      // Se conserva la orden que ya se mostraba.
+    }
+  }
+
   /// Ejecuta una acción que devuelve la orden actualizada. Si el estado cambió mientras tanto
   /// (`STATE_CONFLICT`), recarga la orden para mostrar el estado vigente.
   Future<String?> run(Future<ServiceOrder> Function() action) async {

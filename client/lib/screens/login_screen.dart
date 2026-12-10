@@ -7,7 +7,10 @@ import '../utils/tokens.dart';
 /// Pantalla de acceso: un único campo para usuario o correo electrónico.
 /// En pantallas anchas muestra un panel de marca junto al formulario.
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.showDemo});
+
+  /// Muestra los botones de visita. Sin valor, depende del enlace del cartel (`?demo=1`).
+  final bool? showDemo;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -27,6 +30,11 @@ class _LoginScreenState extends State<LoginScreen> {
     _password.dispose();
     super.dispose();
   }
+
+  /// Los botones de visita solo salen con el enlace del cartel (`?demo=1`), para no estorbar al personal del taller.
+  bool get _showDemo => widget.showDemo ?? Uri.base.queryParameters['demo'] == '1';
+
+  Future<void> _enterAsVisitor(String role) => context.read<SessionProvider>().loginAsVisitor(role);
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
@@ -110,6 +118,32 @@ class _LoginScreenState extends State<LoginScreen> {
                   )
                 : const Text('Iniciar sesión'),
           ),
+          if (_showDemo) ...[
+            const SizedBox(height: AppSpacing.xl),
+            const Divider(),
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              '¿Solo quieres conocer el sistema? Entra sin cuenta:',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            OutlinedButton.icon(
+              key: const ValueKey('probar-recepcion'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              onPressed: session.isLoading ? null : () => _enterAsVisitor('RECEPTIONIST'),
+              icon: const Icon(Icons.support_agent_outlined),
+              label: const Text('Probar como recepción'),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            OutlinedButton.icon(
+              key: const ValueKey('probar-mecanico'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              onPressed: session.isLoading ? null : () => _enterAsVisitor('MECHANIC'),
+              icon: const Icon(Icons.build_outlined),
+              label: const Text('Probar como mecánico'),
+            ),
+          ],
           const SizedBox(height: AppSpacing.xl),
           Text(
             '¿Problemas para ingresar? Contacta al administrador.',

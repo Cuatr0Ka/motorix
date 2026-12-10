@@ -4,6 +4,7 @@ import * as userModel from '../models/userModel.js';
 import { AppError } from '../utils/AppError.js';
 import { signToken } from '../utils/jwt.js';
 import { ACTIONS, record as recordAudit } from './auditService.js';
+import { isVisitorUsername } from './demoService.js';
 import { assertPasswordPolicy } from './userService.js';
 
 export const MAX_FAILED_ATTEMPTS = 5;
@@ -84,6 +85,10 @@ export async function login(identifier, password) {
  * Cambia la contraseña propia: exige la actual, que la nueva sea distinta y que cumpla la política mínima.
  */
 export async function changePassword(userId, currentPassword, newPassword) {
+  const owner = await userModel.findById(userId);
+  if (owner && isVisitorUsername(owner.username)) {
+    throw AppError.forbidden('Las cuentas de visita no pueden cambiar su contraseña.');
+  }
   const currentHash = await userModel.getPasswordHash(userId);
   if (!currentHash || !(await bcrypt.compare(currentPassword, currentHash))) {
     throw AppError.invalidCredentials();
